@@ -401,34 +401,11 @@
   <section class="section alt" id="shop">
     <div class="container">
       <div class="sec-head">
-        <span class="kicker">Step 1</span>
-        <h2>Pick a set</h2>
-        <p class="sub">One button. We ship it. Most people start with the $55 set: 16 oz Best Solution Polish (the purple polish) and 8 oz C5 Restoration Lotion (the white lotion that takes off tarnish). Not sure? Call or text Justin at <a href="tel:+14142130084">414-213-0084</a>.</p>
+        <span class="kicker">Free Shipping on Every Order</span>
+        <h2>Best Value Sets</h2>
+        <p class="sub">Your favorites, paired together. Choose a polish and C5 set for everyday shine and metal restoration. Every order ships free.</p>
       </div>
       <div class="sec-body">
-        <div class="featured-3">
-          <article class="fcard">
-            <h3>Starter set</h3>
-            <div class="fprice">$30</div>
-            <p>2 oz Best Solution Polish, the purple polish, and 2 oz C5 Restoration Lotion, the white lotion that takes off tarnish. Pocket size.</p>
-            <button type="button" class="btn btn-primary" onclick="buyNow('b2S')">Buy</button>
-          </article>
-          <article class="fcard pop">
-            <span class="pop-tag">Most popular</span>
-            <h3>16 oz polish and 8 oz white lotion</h3>
-            <div class="fprice">$55</div>
-            <p>16 oz Best Solution Polish and 8 oz C5 Restoration Lotion. The white lotion takes tarnish off real metal. Then the purple polish brings the shine. Not for costume jewelry.</p>
-            <button type="button" class="btn btn-primary" onclick="buyNow('b16L')">Buy</button>
-          </article>
-          <article class="fcard">
-            <h3>$100 Show Special</h3>
-            <div class="fprice">$100</div>
-            <p>32 oz refill, 8 oz sprayer, and 2 oz sprayer of Best Solution Polish, plus 8 oz and 2 oz C5 Restoration Lotion.</p>
-            <button type="button" class="btn btn-primary" onclick="buyNow('show100')">Buy</button>
-          </article>
-        </div>
-        <p class="guide-inline"><button type="button" class="more-btn" id="catalog-toggle" aria-expanded="false" onclick="toggleCatalog()">See every size and single bottles</button></p>
-        <div id="full-catalog" hidden>
         <p class="qp-label">Quick reorder favorites:</p>
         <div class="quickpicks" id="order-top">
           <button type="button" class="qp" onclick="quickPick('show100')">$100 Show Special</button>
@@ -494,7 +471,6 @@
           </div>
           <div class="grid grid-3" id="grid-c5"></div>
         </div>
-        </div>
       </div>
     </div>
   </section>
@@ -510,12 +486,111 @@
   <section class="section alt" id="order">
     <div class="container">
       <div class="sec-head">
-        <span class="kicker">Step 2 and 3</span>
-        <h2>Checkout</h2>
-        <p class="sub">Where should we send it, then pay. Free shipping. Need a hand? Call or text <a href="tel:+14142130084">414-213-0084</a> and Justin will take it by phone.</p>
+        <h2>Build Your Order</h2>
+        <p class="sub">Three quick steps: pick your products, tell us where to ship, then pay. Need a hand? Call or text <a href="tel:+14142130084">414-213-0084</a>.</p>
       </div>
       <div class="sec-body">
         <p class="freeship-banner"><svg width="22" height="22" style="color:#137A39"><use href="#i-truck"/></svg> Free Shipping on Every Order &middot; Ships Same or Next Day</p>
+
+        <!-- REMEMBER YOUR SALESMAN -->
+        <div class="panel rep-panel" id="rep-panel">
+          <div class="panel-head"><svg><use href="#i-medal"/></svg> Do You Remember Your Salesman?</div>
+          <div class="panel-body">
+            <p class="rep-blurb">Met us at a show? Tap the person who helped you so they get credit for your order. You can leave them a note, too. <b>This is optional.</b></p>
+            <div class="rep-grid" id="rep-grid">
+              <button type="button" class="rep-card" data-rep="Batman"><span class="rep-photo"><span>B</span><img src="images/rep-batman.jpg" alt="Adam, known as Batman, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Batman</span><span class="rep-real">Adam</span></button>
+              <button type="button" class="rep-card" data-rep="Froggy"><span class="rep-photo"><span>F</span><img src="images/rep-justin.jpg" alt="Justin, known as Froggy, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Froggy</span><span class="rep-real">Justin</span></button>
+              <button type="button" class="rep-card" data-rep="Isaiah"><span class="rep-photo"><span>I</span><img src="images/rep-isaiah.jpg" alt="Isaiah, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Isaiah</span></button>
+              <button type="button" class="rep-card" data-rep="Alivia"><span class="rep-photo"><span>A</span><img src="images/rep-alivia.jpg" alt="Alivia, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Alivia</span></button>
+              <button type="button" class="rep-card" data-rep="Michele"><span class="rep-photo"><span>M</span><img src="images/rep-michele.jpg" alt="Michele, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Michele</span></button>
+              <button type="button" class="rep-card" data-rep="Jason"><span class="rep-photo"><span>J</span><img src="images/rep-jason.jpg" alt="Jason, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Jason</span></button>
+              <button type="button" class="rep-card" data-rep="Joe"><span class="rep-photo"><span>J</span><img src="images/rep-joe.jpg" alt="Joe, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Joe</span></button>
+              <button type="button" class="rep-card" data-rep="Les"><span class="rep-photo"><span>L</span><img src="images/rep-les.jpg" alt="Les, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Les</span></button>
+              <button type="button" class="rep-card" data-rep="Anthony"><span class="rep-photo"><span>A</span><img src="images/rep-anthony.jpg" alt="Anthony, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Anthony</span></button>
+              <button type="button" class="rep-card" data-rep="TJ"><span class="rep-photo"><span>TJ</span><img src="images/rep-tj.jpg" alt="TJ, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">TJ</span></button>
+              <button type="button" class="rep-card" data-rep="Snacks"><span class="rep-photo"><span>S</span><img src="images/rep-snacks.jpg" alt="Snacks, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Snacks</span></button>
+              <button type="button" class="rep-card" data-rep="Ronny"><span class="rep-photo"><span>R</span><img src="images/rep-ronny.jpg" alt="Ronny, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Ronny</span></button>
+              <button type="button" class="rep-card" data-rep="Dave"><span class="rep-photo"><span>D</span><img src="images/rep-dave.jpg" alt="Dave, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Dave</span></button>
+              <button type="button" class="rep-card" data-rep="Lugo"><span class="rep-photo"><span>L</span><img src="images/rep-lugo.jpg" alt="Lugo, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Lugo</span></button>
+              <button type="button" class="rep-card" data-rep="Matt"><span class="rep-photo"><span>M</span><img src="images/rep-matt.jpg" alt="Matt, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Matt</span></button>
+              <button type="button" class="rep-card" data-rep="Tony"><span class="rep-photo"><span>T</span><img src="images/rep-tony.jpg" alt="Tony, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Tony</span></button>
+              <button type="button" class="rep-card" data-rep="Columbia"><span class="rep-photo"><span>C</span><img src="images/rep-columbia.jpg" alt="Columbia, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Columbia</span></button>
+              <button type="button" class="rep-card" data-rep="Andre"><span class="rep-photo"><span>A</span><img src="images/rep-andre.jpg" alt="Andre, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Andre</span></button>
+              <button type="button" class="rep-card" data-rep="Lupe"><span class="rep-photo"><span>L</span><img src="images/rep-lupe.jpg" alt="Lupe, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Lupe</span></button>
+              <button type="button" class="rep-card" data-rep="Luis"><span class="rep-photo"><span>L</span><img src="images/rep-luis.jpg" alt="Luis, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Luis</span></button>
+              <button type="button" class="rep-card" data-rep="Ross"><span class="rep-photo"><span>R</span><img src="images/rep-ross.jpg" alt="Ross, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Ross</span></button>
+            </div>
+            <div class="begin-wrap"><button type="button" class="begin-btn" id="begin-btn" aria-expanded="false" aria-controls="family-tree" onclick="toggleFamily()">&#10022; In the Beginning &#10022;</button></div>
+            <!-- IN THE BEGINNING: THE FAMILY TREE -->
+            <div class="family" id="family-tree" hidden>
+
+              <div class="fam-tier first">
+                <button type="button" class="don-card" data-rep="Mark Martone">
+                  <span class="don-photo"><img src="images/rep-mark.jpg" alt="Mark Martone, creator of Best Solution" loading="lazy"></span>
+                  <span>
+                    <span class="don-tag">&#10022; Founder &middot; Est. 1985 &#10022;</span>
+                    <span class="don-name" style="display:block">Mark Martone</span>
+                    <span class="don-sub" style="display:block">Creator of Best Solution &middot; Born &amp; Raised in New Jersey</span>
+                    <span class="don-story" style="display:block">Born and raised on the mean streets of New Jersey, Mark always had a vision: build a product he could create and sell on the American free market, one that would give the people who work for him real financial independence and put real smiles on our customers&rsquo; faces. <b>Top tier quality, and memories preserved for a lifetime.</b> Everything you see here started with him.</span>
+                  </span>
+                </button>
+              </div>
+
+              <div class="fam-tier">
+                <span class="fam-label">The Originals &middot; Brought in by <b>Mark</b></span>
+                <div class="fam-row">
+              <button type="button" class="rep-card lead" data-rep="Matt"><span class="rep-photo"><span>M</span><img src="images/rep-matt.jpg" alt="Matt, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Matt</span></button>
+              <button type="button" class="rep-card" data-rep="Jason"><span class="rep-photo"><span>J</span><img src="images/rep-jason.jpg" alt="Jason, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Jason</span></button>
+              <button type="button" class="rep-card" data-rep="Lugo"><span class="rep-photo"><span>L</span><img src="images/rep-lugo.jpg" alt="Lugo, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Lugo</span></button>
+              <button type="button" class="rep-card" data-rep="Joe"><span class="rep-photo"><span>J</span><img src="images/rep-joe.jpg" alt="Joe, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Joe</span></button>
+              <button type="button" class="rep-card" data-rep="Tony"><span class="rep-photo"><span>T</span><img src="images/rep-tony.jpg" alt="Tony, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Tony</span></button>
+              <button type="button" class="rep-card" data-rep="Columbia"><span class="rep-photo"><span>C</span><img src="images/rep-columbia.jpg" alt="Columbia, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Columbia</span></button>
+              <button type="button" class="rep-card" data-rep="Luis"><span class="rep-photo"><span>L</span><img src="images/rep-luis.jpg" alt="Luis, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Luis</span></button>
+              <button type="button" class="rep-card" data-rep="Lupe"><span class="rep-photo"><span>L</span><img src="images/rep-lupe.jpg" alt="Lupe, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Lupe</span></button>
+                </div>
+              </div>
+
+              <div class="fam-tier">
+                <span class="fam-label">Brought in by <b>Matt</b></span>
+                <div class="fam-row">
+              <button type="button" class="rep-card lead" data-rep="Batman"><span class="rep-photo"><span>B</span><img src="images/rep-batman.jpg" alt="Adam, known as Batman, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Batman</span><span class="rep-real">Adam</span></button>
+              <button type="button" class="rep-card" data-rep="Ross"><span class="rep-photo"><span>R</span><img src="images/rep-ross.jpg" alt="Ross, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Ross</span></button>
+              <button type="button" class="rep-card lead" data-rep="Froggy"><span class="rep-photo"><span>F</span><img src="images/rep-justin.jpg" alt="Justin, known as Froggy, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Froggy</span><span class="rep-real">Justin</span></button>
+                </div>
+              </div>
+
+              <div class="fam-tier">
+                <span class="fam-label">Brought in by <b>Batman</b></span>
+                <div class="fam-row">
+              <button type="button" class="rep-card" data-rep="Isaiah"><span class="rep-photo"><span>I</span><img src="images/rep-isaiah.jpg" alt="Isaiah, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Isaiah</span></button>
+              <button type="button" class="rep-card" data-rep="Les"><span class="rep-photo"><span>L</span><img src="images/rep-les.jpg" alt="Les, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Les</span></button>
+              <button type="button" class="rep-card" data-rep="Anthony"><span class="rep-photo"><span>A</span><img src="images/rep-anthony.jpg" alt="Anthony, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Anthony</span></button>
+                </div>
+              </div>
+
+              <div class="fam-tier">
+                <span class="fam-label">Brought in by <b>Froggy</b></span>
+                <div class="fam-row">
+              <button type="button" class="rep-card" data-rep="Andre"><span class="rep-photo"><span>A</span><img src="images/rep-andre.jpg" alt="Andre, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Andre</span></button>
+              <button type="button" class="rep-card" data-rep="TJ"><span class="rep-photo"><span>TJ</span><img src="images/rep-tj.jpg" alt="TJ, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">TJ</span></button>
+              <button type="button" class="rep-card" data-rep="Snacks"><span class="rep-photo"><span>S</span><img src="images/rep-snacks.jpg" alt="Snacks, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Snacks</span></button>
+              <button type="button" class="rep-card" data-rep="Ronny"><span class="rep-photo"><span>R</span><img src="images/rep-ronny.jpg" alt="Ronny, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Ronny</span></button>
+              <button type="button" class="rep-card" data-rep="Dave"><span class="rep-photo"><span>D</span><img src="images/rep-dave.jpg" alt="Dave, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Dave</span></button>
+              <button type="button" class="rep-card" data-rep="Michele"><span class="rep-photo"><span>M</span><img src="images/rep-michele.jpg" alt="Michele, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Michele</span></button>
+              <button type="button" class="rep-card" data-rep="Alivia"><span class="rep-photo"><span>A</span><img src="images/rep-alivia.jpg" alt="Alivia, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Alivia</span></button>
+                </div>
+              </div>
+
+            </div>
+            <div class="rep-note" id="rep-note-wrap">
+              <div class="field" style="margin-bottom:0">
+                <label for="rep-note">Leave <span id="rep-note-name">them</span> a note or review (optional)</label>
+                <textarea id="rep-note" placeholder="Say hi, tell them how the polish worked out, anything you like."></textarea>
+                <div class="hint">Your note goes straight to <span id="rep-note-name2">your salesman</span> with your order.</div>
+              </div>
+            </div>
+          </div>
+        </div>
 
         <div class="order-grid">
 
@@ -523,11 +598,11 @@
           <div>
             <form id="order-form" novalidate>
               <div class="panel">
-                <div class="panel-head"><span class="step-n">2</span> Where should we send it?</div>
+                <div class="panel-head"><span class="step-n">1</span> Where Are We Shipping It?</div>
                 <div class="panel-body">
                   <div class="field">
-                    <label for="name">Full name <span class="req">*</span></label>
-                    <input type="text" id="name" aria-required="true" name="name" autocomplete="name" placeholder="First &amp; last name">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" autocomplete="name" placeholder="First &amp; last name">
                   </div>
                   <div class="field">
                     <label for="phone">Phone</label>
@@ -539,60 +614,28 @@
                     <div class="hint">Give a phone OR email so Justin can reach you.</div>
                   </div>
                   <div class="field">
-                    <label for="street">Street address <span class="req">*</span></label>
-                    <input type="text" id="street" aria-required="true" name="ship_street" autocomplete="address-line1" placeholder="123 Main St">
+                    <label for="street">Street Address</label>
+                    <input type="text" id="street" name="ship_street" autocomplete="address-line1" placeholder="123 Main St">
                   </div>
                   <div class="field">
                     <label for="apt">Apt / Unit <span class="opt">(optional)</span></label>
                     <input type="text" id="apt" name="ship_apt" autocomplete="address-line2" placeholder="Apt 4B">
                   </div>
                   <div class="field">
-                    <label for="city">City <span class="req">*</span></label>
-                    <input type="text" id="city" aria-required="true" name="ship_city" autocomplete="address-level2" placeholder="City">
+                    <label for="city">City</label>
+                    <input type="text" id="city" name="ship_city" autocomplete="address-level2" placeholder="City">
                   </div>
                   <div class="field-row">
                     <div class="field">
-                      <label for="ship-state">State <span class="req">*</span></label>
+                      <label for="ship-state">State</label>
                       <select id="ship-state" required aria-required="true" name="ship_state" autocomplete="address-level1"><option value="">State</option><option value="AL">Alabama</option><option value="AK">Alaska</option><option value="AZ">Arizona</option><option value="AR">Arkansas</option><option value="CA">California</option><option value="CO">Colorado</option><option value="CT">Connecticut</option><option value="DE">Delaware</option><option value="DC">District of Columbia</option><option value="FL">Florida</option><option value="GA">Georgia</option><option value="HI">Hawaii</option><option value="ID">Idaho</option><option value="IL">Illinois</option><option value="IN">Indiana</option><option value="IA">Iowa</option><option value="KS">Kansas</option><option value="KY">Kentucky</option><option value="LA">Louisiana</option><option value="ME">Maine</option><option value="MD">Maryland</option><option value="MA">Massachusetts</option><option value="MI">Michigan</option><option value="MN">Minnesota</option><option value="MS">Mississippi</option><option value="MO">Missouri</option><option value="MT">Montana</option><option value="NE">Nebraska</option><option value="NV">Nevada</option><option value="NH">New Hampshire</option><option value="NJ">New Jersey</option><option value="NM">New Mexico</option><option value="NY">New York</option><option value="NC">North Carolina</option><option value="ND">North Dakota</option><option value="OH">Ohio</option><option value="OK">Oklahoma</option><option value="OR">Oregon</option><option value="PA">Pennsylvania</option><option value="RI">Rhode Island</option><option value="SC">South Carolina</option><option value="SD">South Dakota</option><option value="TN">Tennessee</option><option value="TX">Texas</option><option value="UT">Utah</option><option value="VT">Vermont</option><option value="VA">Virginia</option><option value="WA">Washington</option><option value="WV">West Virginia</option><option value="WI">Wisconsin</option><option value="WY">Wyoming</option></select>
                     </div>
                     <div class="field">
-                      <label for="zip">ZIP code <span class="req">*</span></label>
-                      <input type="text" id="zip" aria-required="true" name="ship_zip" inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="53185">
+                      <label for="zip">ZIP Code</label>
+                      <input type="text" id="zip" name="ship_zip" inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="53185">
                     </div>
                   </div>
                   <div class="hint" style="margin:-6px 0 14px">Sales tax only applies to orders shipping to Wisconsin.</div>
-                  <div class="field">
-                    <label for="sales-rep">Who helped you at a show? (optional)</label>
-                    <select id="sales-rep" name="sales_rep">
-                      <option value="">I do not remember / I found you online</option>
-                      <option value="Mark Martone">Mark Martone</option>
-                      <option value="Batman">Batman (Adam)</option>
-                      <option value="Froggy">Froggy (Justin)</option>
-                      <option value="Matt">Matt</option>
-                      <option value="Jason">Jason</option>
-                      <option value="Lugo">Lugo</option>
-                      <option value="Joe">Joe</option>
-                      <option value="Tony">Tony</option>
-                      <option value="Columbia">Columbia</option>
-                      <option value="Luis">Luis</option>
-                      <option value="Lupe">Lupe</option>
-                      <option value="Ross">Ross</option>
-                      <option value="Isaiah">Isaiah</option>
-                      <option value="Les">Les</option>
-                      <option value="Anthony">Anthony</option>
-                      <option value="Andre">Andre</option>
-                      <option value="TJ">TJ</option>
-                      <option value="Snacks">Snacks</option>
-                      <option value="Ronny">Ronny</option>
-                      <option value="Dave">Dave</option>
-                      <option value="Michele">Michele</option>
-                      <option value="Alivia">Alivia</option>
-                    </select>
-                  </div>
-                  <div class="field" id="rep-note-wrap">
-                    <label for="rep-note">Note for them (optional)</label>
-                    <textarea id="rep-note" placeholder="Say hi, or tell them how it worked out."></textarea>
-                  </div>
                   <div class="field" style="margin-bottom:0">
                     <label for="notes">Notes <span class="opt">(optional)</span></label>
                     <textarea id="notes" name="notes" placeholder="Anything we should know?"></textarea>
@@ -601,28 +644,21 @@
               </div>
 
               <div class="panel" id="pay-panel" style="margin-top:20px">
-                <div class="panel-head"><span class="step-n">3</span> Pay</div>
+                <div class="panel-head"><span class="step-n">2</span> How Would You Like to Pay?</div>
                 <div class="panel-body">
                   <div class="pay-grid" id="pay-grid" role="group" aria-label="Payment method">
-                    <button type="button" class="pay-btn active" data-pay="Square" aria-pressed="true">Pay by card<small>Secure checkout by Square. The total is filled in.</small></button>
+                    <button type="button" class="pay-btn" data-pay="Square" aria-pressed="false">Credit / Debit Card<small>secure Square checkout</small></button>
+                    <button type="button" class="pay-btn" data-pay="Venmo" aria-pressed="false">Venmo</button>
+                    <button type="button" class="pay-btn" data-pay="Zelle" aria-pressed="false">Zelle</button>
+                    <button type="button" class="pay-btn" data-pay="Cash App" aria-pressed="false">Cash App</button>
                   </div>
-                  <details class="other-pay">
-                    <summary>Other ways to pay</summary>
-                    <p>You will see the name Justin Greco. He is the owner of Best Solution, so you are in the right place.</p>
-                    <div class="pay-grid">
-                      <button type="button" class="pay-btn" data-pay="Venmo" aria-pressed="false">Venmo</button>
-                      <button type="button" class="pay-btn" data-pay="Zelle" aria-pressed="false">Zelle</button>
-                      <button type="button" class="pay-btn" data-pay="Cash App" aria-pressed="false">Cash App</button>
-                    </div>
-                  </details>
-                  <p class="pay-note" id="pay-note">Card is selected. The next page is Square, with your total filled in. No card numbers are typed here.</p>
-                  <p class="hint">Secure checkout by Square.</p>
+                  <p class="pay-note" id="pay-note">Tap one. You pay on the very next screen.</p>
                   <div class="guarantee">
                     <svg><use href="#i-medal"/></svg>
                     <span><b>100% Money-Back Guarantee</b><small>Love it or your money back. That's a promise.</small></span>
                   </div>
                   <div class="msg err" id="err-msg" role="alert"></div>
-                  <button type="submit" class="btn btn-order" id="submit-btn">Pay by card</button>
+                  <button type="submit" class="btn btn-order" id="submit-btn">Place My Order</button>
                   <div class="hint help-line">Stuck? Call or text Justin: <a href="tel:+14142130084">414-213-0084</a>. He'll take your order by phone.</div>
                 </div>
               </div>
@@ -630,9 +666,9 @@
 
             <!-- SUCCESS -->
             <section class="success" id="success" aria-live="polite">
-              <div class="check" id="paid-check" hidden>&#10003;</div>
-              <h2 id="ok-title">Almost done.</h2>
-              <p id="ok-line">Almost done, <span id="ok-name">friend</span>. One step left: pay.</p>
+              <div class="check">&#10003;</div>
+              <h2>Order Received!</h2>
+              <p id="ok-line">Thanks <span id="ok-name">friend</span>, your order is in. <strong>One last step: pay below</strong> and Justin mails it out with free shipping.</p>
               <div id="pay-cta" style="margin:16px 0 4px"></div>
               <p class="note-line" id="ok-help" style="font-size:13px">Trouble paying? Call or text Justin at <a href="tel:+14142130084" style="color:#fff">414-213-0084</a>.</p>
               <p class="note-line">Love it? Tell a friend!</p>
@@ -647,7 +683,7 @@
               <div class="panel-head"><svg><use href="#i-diamond"/></svg> Your Order</div>
               <div class="panel-body">
                 <div id="cart-items"></div>
-                <div class="cart-empty" id="cart-empty">No items yet. Tap <strong>Buy</strong> on a set above.</div>
+                <div class="cart-empty" id="cart-empty">No items yet. Tap <strong>Add to Order</strong> on any product or set above.</div>
                 <div class="cart-total" id="cart-total" style="display:none">
                   <div class="ct-row"><span>Subtotal</span><span>$<span id="subtotal-amt">0</span></span></div>
                   <div class="ct-row"><span id="tax-label">Sales Tax (WI orders only)</span><span>$<span id="tax-amt">0</span></span></div>
@@ -1098,110 +1134,6 @@
     </div>
   </section>
 
-  <section class="section" id="team">
-    <div class="container">
-      <div class="sec-head">
-        <h2>Our team</h2>
-        <p class="sub">Met us at a show? These are the people who help at the booth. You can give someone credit in checkout. That menu is optional.</p>
-      </div>
-      <div class="sec-body">
-        <!-- REMEMBER YOUR SALESMAN -->
-        <div class="panel rep-panel" id="team-panel">
-          <div class="panel-head"><svg><use href="#i-medal"/></svg> Do You Remember Your Salesman?</div>
-          <div class="panel-body">
-            <p class="rep-blurb">Met us at a show? Tap the person who helped you so they get credit for your order. You can leave them a note, too. <b>This is optional.</b></p>
-            <div class="rep-grid" id="rep-grid">
-              <button type="button" class="rep-card" data-rep="Batman"><span class="rep-photo"><span>B</span><img src="images/rep-batman.jpg" alt="Adam, known as Batman, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Batman</span><span class="rep-real">Adam</span></button>
-              <button type="button" class="rep-card" data-rep="Froggy"><span class="rep-photo"><span>F</span><img src="images/rep-justin.jpg" alt="Justin, known as Froggy, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Froggy</span><span class="rep-real">Justin</span></button>
-              <button type="button" class="rep-card" data-rep="Isaiah"><span class="rep-photo"><span>I</span><img src="images/rep-isaiah.jpg" alt="Isaiah, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Isaiah</span></button>
-              <button type="button" class="rep-card" data-rep="Alivia"><span class="rep-photo"><span>A</span><img src="images/rep-alivia.jpg" alt="Alivia, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Alivia</span></button>
-              <button type="button" class="rep-card" data-rep="Michele"><span class="rep-photo"><span>M</span><img src="images/rep-michele.jpg" alt="Michele, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Michele</span></button>
-              <button type="button" class="rep-card" data-rep="Jason"><span class="rep-photo"><span>J</span><img src="images/rep-jason.jpg" alt="Jason, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Jason</span></button>
-              <button type="button" class="rep-card" data-rep="Joe"><span class="rep-photo"><span>J</span><img src="images/rep-joe.jpg" alt="Joe, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Joe</span></button>
-              <button type="button" class="rep-card" data-rep="Les"><span class="rep-photo"><span>L</span><img src="images/rep-les.jpg" alt="Les, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Les</span></button>
-              <button type="button" class="rep-card" data-rep="Anthony"><span class="rep-photo"><span>A</span><img src="images/rep-anthony.jpg" alt="Anthony, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Anthony</span></button>
-              <button type="button" class="rep-card" data-rep="TJ"><span class="rep-photo"><span>TJ</span><img src="images/rep-tj.jpg" alt="TJ, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">TJ</span></button>
-              <button type="button" class="rep-card" data-rep="Snacks"><span class="rep-photo"><span>S</span><img src="images/rep-snacks.jpg" alt="Snacks, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Snacks</span></button>
-              <button type="button" class="rep-card" data-rep="Ronny"><span class="rep-photo"><span>R</span><img src="images/rep-ronny.jpg" alt="Ronny, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Ronny</span></button>
-              <button type="button" class="rep-card" data-rep="Dave"><span class="rep-photo"><span>D</span><img src="images/rep-dave.jpg" alt="Dave, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Dave</span></button>
-              <button type="button" class="rep-card" data-rep="Lugo"><span class="rep-photo"><span>L</span><img src="images/rep-lugo.jpg" alt="Lugo, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Lugo</span></button>
-              <button type="button" class="rep-card" data-rep="Matt"><span class="rep-photo"><span>M</span><img src="images/rep-matt.jpg" alt="Matt, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Matt</span></button>
-              <button type="button" class="rep-card" data-rep="Tony"><span class="rep-photo"><span>T</span><img src="images/rep-tony.jpg" alt="Tony, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Tony</span></button>
-              <button type="button" class="rep-card" data-rep="Columbia"><span class="rep-photo"><span>C</span><img src="images/rep-columbia.jpg" alt="Columbia, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Columbia</span></button>
-              <button type="button" class="rep-card" data-rep="Andre"><span class="rep-photo"><span>A</span><img src="images/rep-andre.jpg" alt="Andre, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Andre</span></button>
-              <button type="button" class="rep-card" data-rep="Lupe"><span class="rep-photo"><span>L</span><img src="images/rep-lupe.jpg" alt="Lupe, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Lupe</span></button>
-              <button type="button" class="rep-card" data-rep="Luis"><span class="rep-photo"><span>L</span><img src="images/rep-luis.jpg" alt="Luis, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Luis</span></button>
-              <button type="button" class="rep-card" data-rep="Ross"><span class="rep-photo"><span>R</span><img src="images/rep-ross.jpg" alt="Ross, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Ross</span></button>
-            </div>
-            <div class="begin-wrap"><button type="button" class="begin-btn" id="begin-btn" aria-expanded="false" aria-controls="family-tree" onclick="toggleFamily()">&#10022; In the Beginning &#10022;</button></div>
-            <!-- IN THE BEGINNING: THE FAMILY TREE -->
-            <div class="family" id="family-tree" hidden>
-
-              <div class="fam-tier first">
-                <button type="button" class="don-card" data-rep="Mark Martone">
-                  <span class="don-photo"><img src="images/rep-mark.jpg" alt="Mark Martone, creator of Best Solution" loading="lazy"></span>
-                  <span>
-                    <span class="don-tag">&#10022; Founder &middot; Est. 1985 &#10022;</span>
-                    <span class="don-name" style="display:block">Mark Martone</span>
-                    <span class="don-sub" style="display:block">Creator of Best Solution &middot; Born &amp; Raised in New Jersey</span>
-                    <span class="don-story" style="display:block">Born and raised on the mean streets of New Jersey, Mark always had a vision: build a product he could create and sell on the American free market, one that would give the people who work for him real financial independence and put real smiles on our customers&rsquo; faces. <b>Top tier quality, and memories preserved for a lifetime.</b> Everything you see here started with him.</span>
-                  </span>
-                </button>
-              </div>
-
-              <div class="fam-tier">
-                <span class="fam-label">The Originals &middot; Brought in by <b>Mark</b></span>
-                <div class="fam-row">
-              <button type="button" class="rep-card lead" data-rep="Matt"><span class="rep-photo"><span>M</span><img src="images/rep-matt.jpg" alt="Matt, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Matt</span></button>
-              <button type="button" class="rep-card" data-rep="Jason"><span class="rep-photo"><span>J</span><img src="images/rep-jason.jpg" alt="Jason, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Jason</span></button>
-              <button type="button" class="rep-card" data-rep="Lugo"><span class="rep-photo"><span>L</span><img src="images/rep-lugo.jpg" alt="Lugo, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Lugo</span></button>
-              <button type="button" class="rep-card" data-rep="Joe"><span class="rep-photo"><span>J</span><img src="images/rep-joe.jpg" alt="Joe, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Joe</span></button>
-              <button type="button" class="rep-card" data-rep="Tony"><span class="rep-photo"><span>T</span><img src="images/rep-tony.jpg" alt="Tony, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Tony</span></button>
-              <button type="button" class="rep-card" data-rep="Columbia"><span class="rep-photo"><span>C</span><img src="images/rep-columbia.jpg" alt="Columbia, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Columbia</span></button>
-              <button type="button" class="rep-card" data-rep="Luis"><span class="rep-photo"><span>L</span><img src="images/rep-luis.jpg" alt="Luis, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Luis</span></button>
-              <button type="button" class="rep-card" data-rep="Lupe"><span class="rep-photo"><span>L</span><img src="images/rep-lupe.jpg" alt="Lupe, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Lupe</span></button>
-                </div>
-              </div>
-
-              <div class="fam-tier">
-                <span class="fam-label">Brought in by <b>Matt</b></span>
-                <div class="fam-row">
-              <button type="button" class="rep-card lead" data-rep="Batman"><span class="rep-photo"><span>B</span><img src="images/rep-batman.jpg" alt="Adam, known as Batman, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Batman</span><span class="rep-real">Adam</span></button>
-              <button type="button" class="rep-card" data-rep="Ross"><span class="rep-photo"><span>R</span><img src="images/rep-ross.jpg" alt="Ross, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Ross</span></button>
-              <button type="button" class="rep-card lead" data-rep="Froggy"><span class="rep-photo"><span>F</span><img src="images/rep-justin.jpg" alt="Justin, known as Froggy, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Froggy</span><span class="rep-real">Justin</span></button>
-                </div>
-              </div>
-
-              <div class="fam-tier">
-                <span class="fam-label">Brought in by <b>Batman</b></span>
-                <div class="fam-row">
-              <button type="button" class="rep-card" data-rep="Isaiah"><span class="rep-photo"><span>I</span><img src="images/rep-isaiah.jpg" alt="Isaiah, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Isaiah</span></button>
-              <button type="button" class="rep-card" data-rep="Les"><span class="rep-photo"><span>L</span><img src="images/rep-les.jpg" alt="Les, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Les</span></button>
-              <button type="button" class="rep-card" data-rep="Anthony"><span class="rep-photo"><span>A</span><img src="images/rep-anthony.jpg" alt="Anthony, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Anthony</span></button>
-                </div>
-              </div>
-
-              <div class="fam-tier">
-                <span class="fam-label">Brought in by <b>Froggy</b></span>
-                <div class="fam-row">
-              <button type="button" class="rep-card" data-rep="Andre"><span class="rep-photo"><span>A</span><img src="images/rep-andre.jpg" alt="Andre, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Andre</span></button>
-              <button type="button" class="rep-card" data-rep="TJ"><span class="rep-photo"><span>TJ</span><img src="images/rep-tj.jpg" alt="TJ, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">TJ</span></button>
-              <button type="button" class="rep-card" data-rep="Snacks"><span class="rep-photo"><span>S</span><img src="images/rep-snacks.jpg" alt="Snacks, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Snacks</span></button>
-              <button type="button" class="rep-card" data-rep="Ronny"><span class="rep-photo"><span>R</span><img src="images/rep-ronny.jpg" alt="Ronny, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Ronny</span></button>
-              <button type="button" class="rep-card" data-rep="Dave"><span class="rep-photo"><span>D</span><img src="images/rep-dave.jpg" alt="Dave, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Dave</span></button>
-              <button type="button" class="rep-card" data-rep="Michele"><span class="rep-photo"><span>M</span><img src="images/rep-michele.jpg" alt="Michele, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Michele</span></button>
-              <button type="button" class="rep-card" data-rep="Alivia"><span class="rep-photo"><span>A</span><img src="images/rep-alivia.jpg" alt="Alivia, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Alivia</span></button>
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
   <!-- ============ CONTACT ============ -->
   <section class="section" id="contact">
     <div class="container">
@@ -1371,7 +1303,7 @@ function icon(name){
 
 /* ---------- product data (website prices) ---------- */
 const SETS_SPECIAL = [
-  {id:"show100", name:"$100 Show Special", contents:"32 oz, 8 oz, and 2 oz Best Solution Polish, plus 8 oz and 2 oz C5 Restoration Lotion (the white lotion that takes off tarnish)", price:100, save:25, img:"show100.jpg", badge:"Show Special",
+  {id:"show100", name:"$100 Show Special", contents:"32oz Refill + 8oz Sprayer + 2oz Sprayer, plus 8oz C5 (Large) + 2oz C5 (Small)", price:100, save:25, img:"show100.jpg", badge:"Show Special",
    desc:"One of everything we make. The complete Best Solution system in one box.",
    uses:[["i-diamond","The whole lineup in one box"],["i-refresh","Polish + C5, every size you need"],["i-gift","Stock up or split it as gifts"]], tagline:"Our best deal"},
 ];
@@ -1379,7 +1311,7 @@ const SETS_LARGE = [
   {id:"b32L", name:"32oz Polish + Large C5 (8oz)", contents:"32 oz Best Solution + 8 oz C5", price:60, save:5, img:"b32L.jpg", badge:"Best Value",
    desc:"The complete two-step system in the biggest sizes.",
    uses:[["i-diamond","For big jewelry collections"],["i-refresh","Restore, then polish"],["i-case","Stocks the whole house"]], tagline:"Our best seller for big collections"},
-  {id:"b16L", name:"16 oz Best Solution Polish + 8 oz C5 Restoration Lotion", contents:"16 oz purple polish + 8 oz white lotion that takes off tarnish", price:55, save:5, img:"b16L.jpg", badge:"Most Popular",
+  {id:"b16L", name:"16oz Polish + Large C5 (8oz)", contents:"16 oz Best Solution + 8 oz C5", price:55, save:5, img:"b16L.jpg", badge:"Most Popular",
    desc:"Our most popular pairing: everyday polish plus the full-size C5.",
    uses:[["i-sparkle","Everyday polish + deep restore"],["i-refresh","Restore, then polish"],["i-glasses","Jewelry, eyewear & more"]], tagline:"The go-to two-step set"},
   {id:"b8L",  name:"8oz Polish + Large C5 (8oz)",  contents:"8 oz Best Solution + 8 oz C5",  price:50, save:5, img:"b8L.jpg",
@@ -1398,7 +1330,7 @@ const SETS_SMALL = [
    uses:[["i-watch","Personal jewelry & watches"],["i-ring","C5 for spot treatment"],["i-case","Travel & on the go"]], tagline:"Great value starter pair"},
 ];
 const SETS_TRAVEL = [
-  {id:"b2S",  name:"2 oz Best Solution Polish + 2 oz C5 Restoration Lotion",  contents:"2 oz purple polish + 2 oz white lotion that takes off tarnish",  price:30, save:5, img:"b2S.jpg", badge:"Gift / Starter Set", teal:true,
+  {id:"b2S",  name:"2oz Polish + Small C5 (2oz)",  contents:"2 oz Best Solution + 2 oz C5",  price:30, save:5, img:"b2S.jpg", badge:"Gift / Starter Set", teal:true,
    desc:"The whole system in pocket size. Perfect first bottle or gift.",
    uses:[["i-plane","Travel & on the go"],["i-gift","Perfect first-time gift"],["i-sparkle","The full system, pocket size"]], tagline:"Perfect for first-time users"},
 ];
@@ -1438,7 +1370,7 @@ const ALL = {};
 /* ---------- state ---------- */
 const cart = {};        // id -> qty
 const pickerQty = {};   // id -> chosen qty before add
-let payment = "Square";
+let payment = "";
 
 /* ---------- build a product card ---------- */
 function productCard(p){
@@ -1467,7 +1399,7 @@ function productCard(p){
         valSpan,
         el('button', {type:'button', 'aria-label':'More '+p.name, onClick:()=>stepPicker(p.id,1,valSpan)}, '+')
       ),
-      el('button', {type:'button', class:'btn btn-add', 'aria-label':'Buy '+p.name, onClick:e=>addToCart(p.id, e.currentTarget)}, 'Buy')
+      el('button', {type:'button', class:'btn btn-add', 'aria-label':'Add '+p.name+' to order', onClick:e=>addToCart(p.id, e.currentTarget)}, 'Add to Order')
     )
   );
 }
@@ -1484,43 +1416,22 @@ SINGLES_POLISH.forEach(p=>document.getElementById('grid-polish').append(productC
 SINGLES_C5.forEach(p=>document.getElementById('grid-c5').append(productCard(p)));
 
 /* ---------- add to order ---------- */
-function saveCart(){
-  try{ localStorage.setItem('bs-cart-v1', JSON.stringify(cart)); }catch(e){}
-}
-function loadCart(){
-  try{
-    const raw = JSON.parse(localStorage.getItem('bs-cart-v1') || '{}');
-    Object.keys(raw).forEach(function(id){
-      if(ALL[id] && raw[id] > 0) cart[id] = raw[id];
-    });
-  }catch(e){}
-}
-function clearStoredCart(){
-  Object.keys(cart).forEach(function(k){ delete cart[k]; });
-  try{ localStorage.removeItem('bs-cart-v1'); }catch(e){}
-}
-function goCheckout(){
-  const order = document.getElementById('order');
-  if(order) order.scrollIntoView({behavior:'auto', block:'start'});
-}
 function buyNow(id){
   cart[id] = (cart[id]||0) + 1;
   renderCart();
-  goCheckout();
+  const order = document.getElementById('order');
+  if(order) order.scrollIntoView({behavior:'auto', block:'start'});
 }
 function addToCart(id, btn){
   cart[id] = (cart[id]||0) + (pickerQty[id]||1);
   renderCart();
-  goCheckout();
-}
-function toggleCatalog(){
-  const box = document.getElementById('full-catalog');
-  const btn = document.getElementById('catalog-toggle');
-  const open = box.hidden;
-  box.hidden = !open;
-  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-  btn.textContent = open ? 'Hide the other sizes' : 'See every size and single bottles';
-  if(open) box.scrollIntoView({behavior:'auto', block:'start'});
+  /* stay put so they can keep shopping; the Go to Cart bar takes them to the reps */
+  if(btn){
+    if(!btn.dataset.label) btn.dataset.label = btn.textContent;
+    clearTimeout(btn._added);
+    btn.classList.add('added'); btn.textContent = '\u2713 Added';
+    btn._added = setTimeout(()=>{ btn.classList.remove('added'); btn.textContent = btn.dataset.label; }, 1400);
+  }
 }
 
 /* ---------- render cart ---------- */
@@ -1533,7 +1444,6 @@ function renderCart(){
   let total = 0;
   if(!items.length){
     empty.style.display='block'; totalRow.style.display='none';
-    saveCart();
     updateSticky(0); updateSubmitLabel(); return;
   }
   empty.style.display='none'; totalRow.style.display='flex';
@@ -1545,17 +1455,7 @@ function renderCart(){
           el('div', {class:'ci-name', text:p.name}),
           el('div', {class:'ci-sub', text:p.contents||p.size||''})
         ),
-        el('span', {class:'ci-qtybtns'},
-          el('button', {type:'button', 'aria-label':'Fewer '+p.name, onClick:function(){
-            cart[id] = Math.max(0, cart[id]-1);
-            if(!cart[id]) delete cart[id];
-            renderCart();
-          }}, '-'),
-          el('span', {text:String(cart[id])}),
-          el('button', {type:'button', 'aria-label':'More '+p.name, onClick:function(){
-            cart[id] += 1; renderCart();
-          }}, '+')
-        ),
+        el('span', {class:'ci-qty', text:'×'+cart[id]}),
         el('span', {class:'ci-line', text:'$'+line}),
         el('button', {type:'button', class:'ci-remove', 'aria-label':'Remove '+p.name,
           onClick:()=>{ delete cart[id]; renderCart(); }}, '×')
@@ -1568,7 +1468,6 @@ function renderCart(){
   document.getElementById('tax-label').textContent =
     isTaxed() ? 'Sales Tax (5.5% WI)' : st ? 'Sales Tax (none, ships to '+st+')' : 'Sales Tax (WI orders only)';
   document.getElementById('total-amt').textContent = grandTotal().toFixed(2);
-  saveCart();
   updateSticky(total); updateSubmitLabel();
 }
 
@@ -1635,9 +1534,8 @@ function updateSubmitLabel(){
   const btn = document.getElementById('submit-btn');
   if(!btn || btn.disabled) return;
   const t = orderTotal();
-  if(t>0 && payment==="Square") btn.textContent = `Pay $${grandTotal().toFixed(2)} by card`;
-  else if(t>0 && payment) btn.textContent = `Pay $${grandTotal().toFixed(2)} ${PAY_WORDS[payment]}`;
-  else btn.textContent = "Pay by card";
+  btn.textContent = (t>0 && payment) ? `Place Order & Pay $${grandTotal().toFixed(2)} ${PAY_WORDS[payment]}`
+                  : t>0 ? `Place My Order · $${grandTotal().toFixed(2)}` : "Place My Order";
 }
 
 /* ---------- order helpers ---------- */
@@ -1655,13 +1553,25 @@ const PAY_HANDLES = {
   cashapp:"DOTDynastyLLC2025",      // $DOTDynastyLLC2025
   zelle:  "jfgreco84@gmail.com"     // Zelle email (Justin Greco)
 };
+const SQUARE_LINK = "https://square.link/u/L9khIDNr";  // Square secure card checkout (custom amount)
+
 function payActionFor(method, total){
   const amt  = total.toFixed(2);
   const note = encodeURIComponent("Best Solution order");
   if(method==="Venmo")    return {url:`https://venmo.com/${PAY_HANDLES.venmo}?txn=pay&amount=${amt}&note=${note}`, label:`Pay $${amt} with Venmo`};
   if(method==="Cash App") return {url:`https://cash.app/$${PAY_HANDLES.cashapp}/${amt}`, label:`Pay $${amt} with Cash App`};
-  if(method==="Zelle")    return {text:`To pay by Zelle: open your bank app, choose Zelle, and send $${amt} to ${PAY_HANDLES.zelle}. You will see the name Justin Greco. He is the owner of Best Solution, so you are in the right place.`};
-  if(method==="Square") return {label:`Pay $${grandTotal().toFixed(2)} by card`};
+  if(method==="Zelle")    return {text:`To pay by Zelle: open your bank app, choose Zelle, and send $${amt} to ${PAY_HANDLES.zelle}. The name on the account is Justin Greco, not Best Solution.`};
+  if(method==="Square"){
+    // Square's card link does NOT add tax, so the customer enters the full total (5.5% WI tax included).
+    // Out-of-state orders owe no tax, so they skip that link and get a card link from Justin instead.
+    const tax = taxAmount().toFixed(2), grand = grandTotal().toFixed(2);
+    return (SQUARE_LINK && isTaxed())
+      ? {url:SQUARE_LINK, label:`Pay by Card`,
+         note:`Square's secure page will open. Enter your full total of $${grand} (5.5% sales tax of $${tax} already included). Pay by credit, debit, Apple Pay, or Google Pay.`}
+      : {url:`sms:+14142130084?&body=${encodeURIComponent("Hi Justin, I just placed a Best Solution order for $"+grand+". Please send my card payment link.")}`,
+         label:`Text Justin for My Card Link`, sameTab:true,
+         alt:{url:"tel:+14142130084", label:"Or Call 414-213-0084"}};
+  }
   return null;
 }
 
@@ -1673,30 +1583,37 @@ function showErrText(msg){
 }
 function clearErr(){ errBox.replaceChildren(); errBox.classList.remove('show'); }
 
-/* ---------- remember your salesman (optional dropdown; faces live in Our Team) ---------- */
+/* ---------- remember your salesman ---------- */
 let salesRep = "";
-const salesSelect = document.getElementById('sales-rep');
-function syncRep(name){
-  salesRep = name || "";
-  if(salesSelect && salesSelect.value !== salesRep) salesSelect.value = salesRep;
-  document.querySelectorAll('#team [data-rep]').forEach(function(card){
-    card.classList.toggle('sel', !!salesRep && card.dataset.rep === salesRep);
+const repNoteWrap = document.getElementById('rep-note-wrap');
+const repCards = document.querySelectorAll('#rep-panel [data-rep]');   /* flat grid + family tree */
+repCards.forEach(card=>{
+  card.addEventListener('click',()=>{
+    if(salesRep === card.dataset.rep){            /* tap again to unselect */
+      salesRep = ""; repCards.forEach(c=>c.classList.remove('sel'));
+      repNoteWrap.classList.remove('show');
+      return;
+    }
+    repCards.forEach(c=>c.classList.toggle('sel', c.dataset.rep === card.dataset.rep));
+    salesRep = card.dataset.rep;
+    document.getElementById('rep-note-name').textContent = salesRep;
+    document.getElementById('rep-note-name2').textContent = salesRep;
+    repNoteWrap.classList.add('show');
   });
-}
-if(salesSelect) salesSelect.addEventListener('change', function(){ syncRep(salesSelect.value); });
-document.querySelectorAll('#team [data-rep]').forEach(function(card){
-  card.addEventListener('click', function(){ syncRep(card.dataset.rep); });
 });
+/* In the Beginning: show or hide the family tree */
 function toggleFamily(){
   const tree = document.getElementById('family-tree');
   const btn = document.getElementById('begin-btn');
   tree.hidden = !tree.hidden;
   btn.setAttribute('aria-expanded', tree.hidden ? 'false' : 'true');
+  if(!tree.hidden) tree.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function resetSalesRep(){
-  syncRep("");
-  const note = document.getElementById('rep-note');
-  if(note) note.value = "";
+  salesRep = "";
+  repCards.forEach(c=>c.classList.remove('sel'));
+  document.getElementById('rep-note').value = "";
+  repNoteWrap.classList.remove('show');
 }
 
 /* ---------- field checks: highlight the exact box that needs fixing ---------- */
@@ -1711,7 +1628,6 @@ function markBad(input, msg){
 function clearBad(input){
   const f = input.closest('.field'); if(!f) return;
   f.classList.remove('bad'); input.removeAttribute('aria-invalid');
-  if(!document.querySelector('#order-form .field.bad')) clearErr();
 }
 ['name','phone','email','street','apt','city','ship-state','zip'].forEach(id=>{
   const n = document.getElementById(id);
@@ -1760,9 +1676,8 @@ form.addEventListener('submit', async (e)=>{
   const state   = shipState();
   const notes   = $('notes').value.trim();
 
-  if(orderTotal()===0){ showErrText("Your order is empty. Tap Buy on a set first.");
-    const err = document.getElementById('err-msg');
-    err.scrollIntoView({behavior:'auto', block:'center'}); return; }
+  if(orderTotal()===0){ showErrText("Your order is empty. Add a product or set first.");
+    document.getElementById('shop').scrollIntoView({behavior:'auto'}); return; }
 
   const bad = [];
   const flag = (id,msg)=>{ markBad($(id), msg); bad.push($(id)); };
@@ -1784,10 +1699,14 @@ form.addEventListener('submit', async (e)=>{
     try{ bad[0].focus({preventScroll:true}); }catch(_){}
     return;
   }
-  if(!payment) payment = "Square";
+  if(!payment){
+    document.getElementById('pay-grid').classList.add('bad');
+    showErrText("Last thing: tap how you'd like to pay (Card, Venmo, Zelle, or Cash App).");
+    document.getElementById('pay-panel').scrollIntoView({behavior:'auto',block:'center'});
+    return;
+  }
 
   const contact = [phone && ("Phone: "+phone), email && ("Email: "+email)].filter(Boolean).join("  |  ");
-  const payloadRef = "BS-" + Date.now().toString(36).toUpperCase();
   const shipTo = shipToText(name);
   const payload = {
     customer_name: name,
@@ -1801,8 +1720,7 @@ form.addEventListener('submit', async (e)=>{
     order_total: `$${grandTotal().toFixed(2)} total ($${orderTotal().toFixed(2)} subtotal + $${taxAmount().toFixed(2)} ${isTaxed() ? "sales tax 5.5% WI" : "sales tax, none (ships to "+state+")"}, free shipping)`,
     payment_method: payment,
     payment_status: "NOT PAID YET when this was sent. Customer was shown the " + (payment==="Square" ? "card" : payment) + " payment step next. Confirm the money landed before shipping.",
-    salesman: salesRep || "I do not remember / I found you online",
-    order_reference: payloadRef,
+    salesman: salesRep || "(didn't pick one)",
     salesman_note: salesRep ? (document.getElementById('rep-note').value.trim() || "(none)") : "(none)",
     notes: notes || "(none)",
     timestamp: new Date().toLocaleString(),
@@ -1894,62 +1812,46 @@ function shareSite(btn){
 
 /* ---------- easy payment steps per method ---------- */
 function payStepsFor(method, amt){
-  if(method==="Venmo")    return {title:"Pay with Venmo", steps:[
-    "Tap the Venmo button below.",
+  if(method==="Square" && !isTaxed()) return {title:"Pay by card · 2 easy steps", steps:[
+    `Tap the gold button below to text Justin. He sends back a secure Square card link for exactly $${grandTotal().toFixed(2)} (no sales tax, it ships outside Wisconsin).`,
+    "Tap that link and pay with credit, debit, Apple Pay, or Google Pay. Or just call and pay by phone."]};
+  if(method==="Square")   return {title:"Pay by card · 3 easy steps", steps:[
+    "Tap the gold PAY BY CARD button below.",
+    `Square's secure page opens. Enter your full total: $${grandTotal().toFixed(2)}. The 5.5% sales tax ($${taxAmount().toFixed(2)}) is already included.`,
+    "Pay with credit, debit, Apple Pay, or Google Pay. That's it!"]};
+  if(method==="Venmo")    return {title:"Pay with Venmo · 3 easy steps", steps:[
+    "Tap the gold VENMO button below.",
     `Venmo opens with your $${amt} already filled in for Justin (@${PAY_HANDLES.venmo}).`,
-    "You will see the name Justin Greco. He is the owner of Best Solution, so you are in the right place."]};
-  if(method==="Cash App") return {title:"Pay with Cash App", steps:[
-    "Tap the Cash App button below.",
+    "Tap Pay to finish. That's it!"]};
+  if(method==="Cash App") return {title:"Pay with Cash App · 3 easy steps", steps:[
+    "Tap the gold CASH APP button below.",
     `Cash App opens with your $${amt} ready to send to $${PAY_HANDLES.cashapp}.`,
-    "You will see the name Justin Greco. He is the owner of Best Solution, so you are in the right place."]};
-  if(method==="Zelle")    return {title:"Pay with Zelle", steps:[
+    "Confirm to finish. That's it!"]};
+  if(method==="Zelle")    return {title:"Pay with Zelle · 3 easy steps", steps:[
     "Open your bank's app and choose Zelle.",
-    `Send $${amt} to ${PAY_HANDLES.zelle}.`,
-    "You will see the name Justin Greco. He is the owner of Best Solution, so you are in the right place."]};
+    `Add Justin as a recipient: ${PAY_HANDLES.zelle}. The name will show as Justin Greco (not Best Solution).`,
+    `Send your total: $${amt}. That's it!`]};
   return null;
 }
 
 /* ---------- success ---------- */
 function showSuccess(name, payload, cardUrl){
-  const first = (name.split(' ')[0] || "friend");
-  document.getElementById('ok-name').textContent = first;
-  const line = document.getElementById('ok-line');
-  line.textContent = "Almost done, " + first + ". One step left: pay.";
+  document.getElementById('ok-name').textContent = (name.split(' ')[0] || "friend");
   const cta = document.getElementById('pay-cta');
   cta.replaceChildren();
   const amt = grandTotal().toFixed(2);
-  const saved = JSON.parse(JSON.stringify(cart));
   const bigBtn = (a)=>el('a', Object.assign({class:'btn btn-order', href:a.url,
       style:'display:flex;align-items:center;justify-content:center;text-decoration:none'},
       a.sameTab ? {} : {target:'_blank', rel:'noopener'}), a.label);
-  if(payment==="Square" && cardUrl){
-    cta.append(el('p', {text:`Square's secure page opens with your $${amt} total already filled in. Pay with credit, debit, Apple Pay, or Google Pay.`}));
-    cta.append(bigBtn({url:cardUrl, label:`Pay $${amt} by card`, sameTab:true}));
-  }else if(payment==="Square"){
-    const ref = payload && payload.order_reference ? payload.order_reference : "";
-    cta.append(el('p', {text:`Card checkout did not open. Your total is $${amt}. Your order reference is ${ref}.`}));
-    const retry = el('button', {type:'button', class:'btn btn-order'}, 'Retry card checkout');
-    retry.addEventListener('click', async function(){
-      Object.keys(cart).forEach(function(k){ delete cart[k]; });
-      Object.keys(saved).forEach(function(k){ cart[k] = saved[k]; });
-      retry.disabled = true;
-      retry.textContent = "Opening secure checkout...";
-      const url = await startCardCheckout({
-        name: document.getElementById('name').value.trim(),
-        email: document.getElementById('email').value.trim(),
-        phone: document.getElementById('phone').value.trim(),
-        street: document.getElementById('street').value.trim(),
-        apt: document.getElementById('apt').value.trim(),
-        city: document.getElementById('city').value.trim(),
-        state: shipState(),
-        zip: document.getElementById('zip').value.trim()
-      });
-      if(url){ window.location.href = url; return; }
-      retry.disabled = false;
-      retry.textContent = "Retry card checkout";
-    });
-    cta.append(retry);
-    cta.append(el('p', {class:'note-line', text:'If it still does not open, call or text 414-213-0084 and tell Justin the order reference.'}));
+  if(cardUrl){
+    /* exact-amount Square checkout: we send them there automatically, button is the backup */
+    cta.append(el('div', {class:'pay-steps'},
+      el('span', {class:'ps-title', text:'Opening secure card checkout...'}),
+      el('ol', null,
+        el('li', null, el('span', {class:'n', text:'1'}), `Square's secure page opens with your $${amt} total already filled in.`),
+        el('li', null, el('span', {class:'n', text:'2'}), "Pay with credit, debit, Apple Pay, or Google Pay. That's it!"))
+    ));
+    cta.append(bigBtn({url:cardUrl, label:`Pay $${amt} by Card`, sameTab:true}));
   }else{
     const action = payActionFor(payment, grandTotal());
     const guide = payStepsFor(payment, amt);
@@ -1960,13 +1862,15 @@ function showSuccess(name, payload, cardUrl){
       ));
     }
     if(action && action.url) cta.append(bigBtn(action));
+    if(action && action.alt) cta.append(el('a', {class:'btn', href:action.alt.url,
+      style:'display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:10px'}, action.alt.label));
   }
   if(payload){
     cta.append(el('div', {class:'ok-summary',
-      text:`Your order: ${payload.order_items}\nTotal: $${amt}\nReference: ${payload.order_reference}\nShipping to: ${payload.shipping_address.replace(/\n/g, ", ")}`}));
+      text:`Your order: ${payload.order_items}\nTotal: $${amt}\nShipping to: ${payload.shipping_address.replace(/\n/g, ", ")}`}));
   }
-  clearStoredCart();
-  renderCart();
+  cta.append(el('p', {class:'note-line', style:'font-size:12.5px;margin-top:10px',
+    text:'Already paid? You’re all set. Your order ships the same or next day.'}));
   form.style.display = 'none';
   const ok = document.getElementById('success');
   ok.classList.add('show');
@@ -1992,14 +1896,9 @@ document.getElementById('new-order-btn').addEventListener('click',()=>{
   document.querySelectorAll('#order-form .field.bad').forEach(f=>f.classList.remove('bad'));
   document.getElementById('pay-grid').classList.remove('bad');
   document.getElementById('pay-note').textContent = "Tap one. You pay on the very next screen.";
-  payment="Square"; form.reset(); clearErr(); resetSalesRep();
-  document.querySelectorAll('.pay-btn').forEach(function(b){
-    const on = b.dataset.pay==="Square";
-    b.classList.toggle('active', on);
-    b.setAttribute('aria-pressed', on ? 'true' : 'false');
-  });
+  payment=""; form.reset(); clearErr(); resetSalesRep();
   const btn = document.getElementById('submit-btn');
-  btn.disabled=false; btn.textContent="Pay by card";
+  btn.disabled=false; btn.textContent="Place My Order";
   document.getElementById('success').classList.remove('show');
   form.style.display='block';
   renderCart();
@@ -2019,7 +1918,6 @@ document.getElementById('ship-state').addEventListener('change', renderCart);
 })();
 
 /* ---------- init ---------- */
-loadCart();
 renderCart();
 </script>
 </body>
