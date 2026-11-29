@@ -11,14 +11,14 @@
 // KEEP THIS TABLE IN STEP WITH THE PRICES IN index.html.
 
 const PRICES: Record<string, { name: string; price: number }> = {
-  show100: { name: "$100 Show Special", price: 100 }, // 32/8/2 oz Best Solution Polish + 8 oz and 2 oz C5 Restoration Lotion
+  show100: { name: "$100 Show Special", price: 100 },
   b32L: { name: "32oz Polish + Large C5 (8oz)", price: 60 },
-  b16L: { name: "16 oz Best Solution Polish + 8 oz C5 Restoration Lotion", price: 55 },
+  b16L: { name: "16oz Polish + Large C5 (8oz)", price: 55 },
   b8L: { name: "8oz Polish + Large C5 (8oz)", price: 50 },
   b32S: { name: "32oz Polish + Small C5 (2oz)", price: 50 },
   b16S: { name: "16oz Polish + Small C5 (2oz)", price: 45 },
   b8S: { name: "8oz Polish + Small C5 (2oz)", price: 40 },
-  b2S: { name: "2 oz Best Solution Polish + 2 oz C5 Restoration Lotion", price: 30 },
+  b2S: { name: "2oz Polish + Small C5 (2oz)", price: 30 },
   gl15: { name: "Glasses Set", price: 20 },
   gl25: { name: "Glasses Set + 8oz", price: 30 },
   p32: { name: "32oz Best Solution", price: 35 },
