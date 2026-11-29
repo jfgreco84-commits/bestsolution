@@ -19,7 +19,7 @@ What was done:
 - Full source review of `index.html`, `styles.css`, all six inner pages, `sitemap.xml`, `robots.txt`, `llms.txt`, `README.md`, and `supabase/functions/square-checkout/`.
 - Live HTTP checks of every public page, product image used in the shop, favicon/manifest files, Venmo, Cash App, the hardcoded Square fallback link, and Facebook.
 - A GET-only ping of the Square checkout function (it correctly returns `405 POST only`). **No POST body was sent**, so Justin should not see any new Square payment links from this audit.
-- Mobile layout judged at iPhone width (~390px) from live CSS (`@media` breakpoints at 1100, 840, 760, 560, 520, 380px) plus the live homepage HTML. Desktop at the site's 1120px content width.
+- A live browser walk at **390x844** and **1280x800**. The walker added items, opened the salesman grid, filled dummy address fields, and tapped **Place My Order** only with an **empty cart** (that path returns before Formspree). It did not choose a paid method and submit, and it did not open Square, Venmo, Zelle, or Cash App.
 
 If a later tester submitted an order or a Square link appeared in Square, that was not this audit. There is no checkout URL to delete.
 
@@ -129,17 +129,32 @@ Wider, but the same traps:
 - Shop is 3-column cards, still 10 SKUs plus quick picks.
 - Cart is sticky on the right from 841px (`styles.css` 425), which helps, except the salesman grid still sits **above** the form and the sticky **Go to Cart** still jumps to the faces, not the summary.
 - Qty **+ / −** plus **Add to Order** still looks like a configurator, not a store.
+- Sticky gold bar still appears on desktop once the cart has items.
+
+### Live walk (390x844 and 1280x800), extra stuck points
+
+Confirmed in the browser, still with no paid submit:
+
+- Homepage is about **29,000px** tall. Shop is about **8,000px** (roughly nine phone screens of stacked cards). The order block starts around **10,300px**.
+- Empty-cart sticky label is **BUILD YOUR ORDER ↑**. After add, it becomes **GO TO CART · $100.00 ↑** (or the line total). Tapping it on a phone still lands in the salesman photos, then the empty/full **Your Order** card, then shipping.
+- **Place My Order with an empty cart is silent.** Code does set "Your order is empty..." on `#err-msg` (`index.html` 1676-1677) then `scrollIntoView` on `#shop`. The error sits in the pay panel thousands of pixels below. On a 390px screen you only see **Best Value Sets** plus the sticky bar. Nothing tells you why the button failed.
+- **Red banners go stale.** "Almost there. 2 boxes above need fixing" and "Last thing: tap how you'd like to pay" stay after the fields and pay method are fixed. `clearErr()` runs only at the start of the next submit (`index.html` 1581, 1664), not when the user corrects the form.
+- **Cart dies on reload.** It is a JS object in memory, no `localStorage`. Hitting `/#order` later shows **No items yet.**
+- **Add to Order** flashes **Added** for 1.4 seconds (`index.html` 1426-1430). Easy to miss. The durable cue is only the sticky bar.
+- On mobile, **This is optional** for salesmen sits above the 21 photos. After you tap Go to Cart you often land in the **middle** of the grid (Dave, Lugo, Matt, Tony, Columbia, Andre, Lupe, Luis, Ross, then In the Beginning). The optional line is already off-screen.
 
 ### Where a normal customer gets stuck (ranked)
 
-1. **Salesman wall in the checkout.** Sticky says cart, screen says Froggy. Optional in text, required in visual weight.
-2. **Too many nearly identical sets.** Large C5 vs Small C5, 32/16/8/2oz, glasses kits, a $100 show special, collapsed singles. No "most people buy this."
-3. **Add to Order does not check out.** No jump, no drawer, no Buy.
-4. **Pay is a second, different app.** Card out of state = text Justin. WI fallback Square link is **404**. Zelle to a personal Gmail.
-5. **Headline does not say what to buy or for how much.** Slogan first, store second.
-6. **Build Your Order** sounds like a custom quote, and it does not even go to the order form.
-7. **Guarantee and free shipping** are in the trust strip but not tied to a Buy button.
-8. **Past show dates** at the top of the show list make the whole site feel stale (see section 4).
+1. **Salesman wall in the checkout.** Sticky says cart, screen says Froggy. Optional in text, required in visual weight. On a phone you can land in the middle of the faces with the optional line already scrolled away.
+2. **Too many nearly identical sets.** Large C5 vs Small C5, 32/16/8/2oz, glasses kits, a $100 show special, collapsed singles. No "most people buy this." About nine phone screens of shop before the form.
+3. **Add to Order does not check out.** No jump, no drawer, no Buy. Cart also vanishes if they refresh.
+4. **Empty Place My Order looks broken.** Button appears to do nothing except throw you back at the catalog.
+5. **Pay is a second, different app.** Card out of state = text Justin. WI fallback Square link is **404**. Zelle to a personal Gmail.
+6. **Headline does not say what to buy or for how much.** Slogan first, store second. Confirmed on desktop: no price above the fold, two CTAs, **BUILD YOUR ORDER** in the nav.
+7. **Build Your Order** sounds like a custom quote, and it does not even go to the order form.
+8. **Guarantee and free shipping** are in the trust strip but not tied to a Buy button.
+9. **Past show dates** at the top of the show list make the whole site feel stale (see section 4).
+10. **Stale red errors** after the user already fixed the boxes.
 
 ### Proposed simplest flow (do not change prices)
 
@@ -428,7 +443,7 @@ Effort: **S** = small copy/CSS/link, **M** = layout/JS on this static page, **L*
 | **2** | **Get the salesman grid out of the checkout.** Optional dropdown. Sticky **Pay $55** (or **Checkout $55**) must scroll to the cart/form, never to Froggy. | This is the #1 "I could not order" moment. | **S** |
 | **3** | **One-step card pay for every state, total filled in.** Finish the Square token. Delete or replace the **404** `square.link/u/L9khIDNr`. Stop sending out-of-state card buyers to "text Justin." | Unpaid Formspree + second app is not a store. Card is how strangers buy. | **M** (token + fallback) |
 | **4** | **Hero: query in the big type, price in the button, phone next to it.** One gold CTA. Demote before/after. | Fold currently sells a feeling, not a bottle. | **S** |
-| **5** | **Say Buy, not Add to Order / Build Your Order / Place My Order.** Nav CTA goes to the three cards or straight to checkout with a default set. Do not celebrate "Order Received" before payment. | Older buyers need verbs that mean pay. | **S** |
+| **5** | **Say Buy, not Add to Order / Build Your Order / Place My Order.** Nav CTA goes to the three cards or straight to checkout with a default set. Do not celebrate "Order Received" before payment. Empty-cart submit must show the error **on screen**, not scroll it away. Clear the red banner when the user fixes the boxes. | Older buyers need verbs that mean pay, and a button that talks back. | **S** |
 | **6** | **Default payment to card. Park Venmo/Zelle/Cash App under Other ways to pay.** Zelle copy must keep the Justin Greco / Gmail warning. | Four equal gold pay buttons look like a request to send money to a person. | **S** |
 | **7** | **Guarantee + free shipping + phone in one line under the Buy button.** Two sentences, no jargon. | Trust strip is below the fold on a phone and not clickable. | **S** |
 | **8** | **Turn on HTTPS redirect. Pull expired shows. Fix Facebook or drop it.** | HTTP 200, five past dates, and a login-wall Facebook link all say "unattended." | **S** |
