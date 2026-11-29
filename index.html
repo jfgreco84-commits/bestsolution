@@ -482,6 +482,7 @@
           <div class="panel-head"><svg><use href="#i-medal"/></svg> Do You Remember Your Salesman?</div>
           <div class="panel-body">
             <p class="rep-blurb">Met us at a show? Tap the person who helped you so they get credit for your order. You can leave them a note, too. <b>This is optional.</b></p>
+            <button type="button" class="rep-none sel" id="rep-none" aria-pressed="true">I do not remember / I found you online</button>
             <div class="rep-grid" id="rep-grid">
               <button type="button" class="rep-card" data-rep="Batman"><span class="rep-photo"><span>B</span><img src="images/rep-batman.jpg" alt="Adam, known as Batman, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Batman</span><span class="rep-real">Adam</span></button>
               <button type="button" class="rep-card" data-rep="Froggy"><span class="rep-photo"><span>F</span><img src="images/rep-justin.jpg" alt="Justin, known as Froggy, a Best Solution sales representative" loading="lazy" onerror="this.remove()"></span><span class="rep-name">Froggy</span><span class="rep-real">Justin</span></button>
@@ -1065,19 +1066,19 @@
         <div class="nextshows open" id="nextshows">
           <button class="ns-btn" type="button" aria-expanded="true" onclick="toggleShows(this)"><span>&#128197; Where We'll Be Next</span><span class="ns-chev">&#9650;</span></button>
           <div class="ns-list">
-            <div class="ns-row"><span class="ns-name">Social Market Co. Market</span><span class="ns-meta">Nov 8 &middot; Gurnee, IL</span></div>
-            <div class="ns-row"><span class="ns-name">Social Market Co. Holly Jolly Christmas Market</span><span class="ns-meta">Nov 14 &middot; McHenry, IL</span></div>
-            <div class="ns-row"><span class="ns-name">Social Market Co. Shop Small Sunday Market</span><span class="ns-meta">Nov 22 &middot; Antioch, IL</span></div>
-            <div class="ns-row"><span class="ns-name">Social Market Co. Market</span><span class="ns-meta">Nov 27 &middot; Lakemoor, IL</span></div>
-            <div class="ns-row"><span class="ns-name">Social Market Co. Small Business Saturday Market</span><span class="ns-meta">Nov 28 &middot; Woodstock, IL</span></div>
-            <div class="ns-row"><span class="ns-name">Social Market Co. Winter Wonderland Market</span><span class="ns-meta">Dec 6 &middot; Antioch, IL</span></div>
-            <div class="ns-row"><span class="ns-name">Christmas Fair to Remember</span><span class="ns-meta">Dec 12, 2026 &middot; Washington County Fair Park, West Bend, WI &middot; 9 AM–3 PM</span></div>
-            <div class="ns-row"><span class="ns-name">Social Market Co. Market</span><span class="ns-meta">Jan 17, 2027 &middot; Gurnee, IL</span></div>
-            <div class="ns-row"><span class="ns-name">The Wonderful World of Weddings</span><span class="ns-meta">Jan 30-31, 2027 &middot; West Allis, WI</span></div>
-            <div class="ns-row"><span class="ns-name">Social Market Co. Galentine&rsquo;s Day Market</span><span class="ns-meta">Feb 7, 2027 &middot; Gurnee, IL</span></div>
-            <div class="ns-row"><span class="ns-name">Royale Events: Dawat-e-Iftaar</span><span class="ns-meta">Feb 19–20, 2027 &middot; Shalimar Banquets, Addison, IL</span></div>
-            <div class="ns-row"><span class="ns-name">Royale Events: Ramadan Bazaar</span><span class="ns-meta">Feb 26, 2027 &middot; Embassy Suites, Naperville, IL</span></div>
-            <div class="ns-row"><span class="ns-name">Royale Events: Ramadan Bazaar</span><span class="ns-meta">Mar 7, 2027 &middot; Embassy Suites, Naperville, IL</span></div>
+            <div class="ns-row" data-date="2026-11-08"><span class="ns-name">Social Market Co. Market</span><span class="ns-meta">Nov 8 &middot; Gurnee, IL</span></div>
+            <div class="ns-row" data-date="2026-11-14"><span class="ns-name">Social Market Co. Holly Jolly Christmas Market</span><span class="ns-meta">Nov 14 &middot; McHenry, IL</span></div>
+            <div class="ns-row" data-date="2026-11-22"><span class="ns-name">Social Market Co. Shop Small Sunday Market</span><span class="ns-meta">Nov 22 &middot; Antioch, IL</span></div>
+            <div class="ns-row" data-date="2026-11-27"><span class="ns-name">Social Market Co. Market</span><span class="ns-meta">Nov 27 &middot; Lakemoor, IL</span></div>
+            <div class="ns-row" data-date="2026-11-28"><span class="ns-name">Social Market Co. Small Business Saturday Market</span><span class="ns-meta">Nov 28 &middot; Woodstock, IL</span></div>
+            <div class="ns-row" data-date="2026-12-06"><span class="ns-name">Social Market Co. Winter Wonderland Market</span><span class="ns-meta">Dec 6 &middot; Antioch, IL</span></div>
+            <div class="ns-row" data-date="2026-12-12"><span class="ns-name">Christmas Fair to Remember</span><span class="ns-meta">Dec 12, 2026 &middot; Washington County Fair Park, West Bend, WI &middot; 9 AM–3 PM</span></div>
+            <div class="ns-row" data-date="2027-01-17"><span class="ns-name">Social Market Co. Market</span><span class="ns-meta">Jan 17, 2027 &middot; Gurnee, IL</span></div>
+            <div class="ns-row" data-date="2027-01-30"><span class="ns-name">The Wonderful World of Weddings</span><span class="ns-meta">Jan 30-31, 2027 &middot; West Allis, WI</span></div>
+            <div class="ns-row" data-date="2027-02-07"><span class="ns-name">Social Market Co. Galentine&rsquo;s Day Market</span><span class="ns-meta">Feb 7, 2027 &middot; Gurnee, IL</span></div>
+            <div class="ns-row" data-date="2027-02-19"><span class="ns-name">Royale Events: Dawat-e-Iftaar</span><span class="ns-meta">Feb 19–20, 2027 &middot; Shalimar Banquets, Addison, IL</span></div>
+            <div class="ns-row" data-date="2027-02-26"><span class="ns-name">Royale Events: Ramadan Bazaar</span><span class="ns-meta">Feb 26, 2027 &middot; Embassy Suites, Naperville, IL</span></div>
+            <div class="ns-row" data-date="2027-03-07"><span class="ns-name">Royale Events: Ramadan Bazaar</span><span class="ns-meta">Mar 7, 2027 &middot; Embassy Suites, Naperville, IL</span></div>
             <div class="ns-foot">Stop by for a free demo. <a href="https://www.facebook.com/jewelrypolish">Follow us on Facebook for show updates &rarr;</a></div>
           </div>
         </div>
@@ -1444,6 +1445,7 @@ function renderCart(){
   let total = 0;
   if(!items.length){
     empty.style.display='block'; totalRow.style.display='none';
+    saveCart();
     updateSticky(0); updateSubmitLabel(); return;
   }
   empty.style.display='none'; totalRow.style.display='flex';
@@ -1468,14 +1470,29 @@ function renderCart(){
   document.getElementById('tax-label').textContent =
     isTaxed() ? 'Sales Tax (5.5% WI)' : st ? 'Sales Tax (none, ships to '+st+')' : 'Sales Tax (WI orders only)';
   document.getElementById('total-amt').textContent = grandTotal().toFixed(2);
+  saveCart();
   updateSticky(total); updateSubmitLabel();
+}
+function saveCart(){
+  try{ localStorage.setItem('bs-cart-v1', JSON.stringify(cart)); }catch(e){}
+}
+function loadCart(){
+  try{
+    const raw = JSON.parse(localStorage.getItem('bs-cart-v1') || '{}');
+    Object.keys(raw).forEach(function(id){
+      if(ALL[id] && raw[id] > 0) cart[id] = raw[id];
+    });
+  }catch(e){}
+}
+function clearStoredCart(){
+  Object.keys(cart).forEach(function(k){ delete cart[k]; });
+  try{ localStorage.removeItem('bs-cart-v1'); }catch(e){}
 }
 
 /* ---------- sticky bar ---------- */
 function updateSticky(total){ if(window._paintSticky) window._paintSticky(); }
 document.getElementById('sticky-btn').addEventListener('click',()=>{
-  // items in the cart -> jump to the rep faces at the top of the order; empty cart -> jump to the shop
-  const t = orderTotal() > 0 ? document.getElementById('rep-panel') : document.getElementById('shop');
+  const t = orderTotal() > 0 ? document.getElementById('cart-section') : document.getElementById('shop');
   t.scrollIntoView({behavior:'auto',block:'start'});
 });
 /* single-bottles section expand/collapse */
@@ -1501,10 +1518,13 @@ function quickPick(kind){
     const t=(typeof orderTotal==='function')?orderTotal():0;
     btn.textContent = t>0 ? ('Go to Cart · $'+grandTotal().toFixed(2)+' ↑') : 'Build Your Order ↑';
     sticky.classList.toggle('has-items', t>0);
-    sticky.classList.toggle('show', !inView && !document.getElementById('success').classList.contains('show'));
+    const heroCtas = document.querySelector('.hero-ctas');
+    const heroShowing = heroCtas ? heroCtas.getBoundingClientRect().bottom > 8 : false;
+    sticky.classList.toggle('show', !inView && !heroShowing && !document.getElementById('success').classList.contains('show'));
   };
   if(anchor && 'IntersectionObserver' in window){
     new IntersectionObserver(function(es){ inView=es[0].isIntersecting; window._paintSticky(); },{rootMargin:'0px 0px -30% 0px'}).observe(anchor);
+    window.addEventListener('scroll', function(){ window._paintSticky(); }, {passive:true});
   } else { inView=false; }
   window._paintSticky();
 })();
@@ -1550,25 +1570,12 @@ const PAY_HANDLES = {
   cashapp:"DOTDynastyLLC2025",      // $DOTDynastyLLC2025
   zelle:  "jfgreco84@gmail.com"     // Zelle email (Justin Greco)
 };
-const SQUARE_LINK = "https://square.link/u/L9khIDNr";  // Square secure card checkout (custom amount)
-
 function payActionFor(method, total){
   const amt  = total.toFixed(2);
   const note = encodeURIComponent("Best Solution order");
   if(method==="Venmo")    return {url:`https://venmo.com/${PAY_HANDLES.venmo}?txn=pay&amount=${amt}&note=${note}`, label:`Pay $${amt} with Venmo`};
   if(method==="Cash App") return {url:`https://cash.app/$${PAY_HANDLES.cashapp}/${amt}`, label:`Pay $${amt} with Cash App`};
   if(method==="Zelle")    return {text:`To pay by Zelle: open your bank app, choose Zelle, and send $${amt} to ${PAY_HANDLES.zelle}. The name on the account is Justin Greco, not Best Solution.`};
-  if(method==="Square"){
-    // Square's card link does NOT add tax, so the customer enters the full total (5.5% WI tax included).
-    // Out-of-state orders owe no tax, so they skip that link and get a card link from Justin instead.
-    const tax = taxAmount().toFixed(2), grand = grandTotal().toFixed(2);
-    return (SQUARE_LINK && isTaxed())
-      ? {url:SQUARE_LINK, label:`Pay by Card`,
-         note:`Square's secure page will open. Enter your full total of $${grand} (5.5% sales tax of $${tax} already included). Pay by credit, debit, Apple Pay, or Google Pay.`}
-      : {url:`sms:+14142130084?&body=${encodeURIComponent("Hi Justin, I just placed a Best Solution order for $"+grand+". Please send my card payment link.")}`,
-         label:`Text Justin for My Card Link`, sameTab:true,
-         alt:{url:"tel:+14142130084", label:"Or Call 414-213-0084"}};
-  }
   return null;
 }
 
@@ -1583,14 +1590,19 @@ function clearErr(){ errBox.replaceChildren(); errBox.classList.remove('show'); 
 /* ---------- remember your salesman ---------- */
 let salesRep = "";
 const repNoteWrap = document.getElementById('rep-note-wrap');
-const repCards = document.querySelectorAll('#rep-panel [data-rep]');   /* flat grid + family tree */
+const repNone = document.getElementById('rep-none');
+const repCards = document.querySelectorAll('#rep-panel .rep-card[data-rep]');
+function showNoRep(){
+  salesRep = "";
+  repCards.forEach(c=>c.classList.remove('sel'));
+  if(repNone){ repNone.classList.add('sel'); repNone.setAttribute('aria-pressed','true'); }
+  repNoteWrap.classList.remove('show');
+}
+if(repNone) repNone.addEventListener('click', showNoRep);
 repCards.forEach(card=>{
   card.addEventListener('click',()=>{
-    if(salesRep === card.dataset.rep){            /* tap again to unselect */
-      salesRep = ""; repCards.forEach(c=>c.classList.remove('sel'));
-      repNoteWrap.classList.remove('show');
-      return;
-    }
+    if(salesRep === card.dataset.rep){ showNoRep(); return; }
+    if(repNone){ repNone.classList.remove('sel'); repNone.setAttribute('aria-pressed','false'); }
     repCards.forEach(c=>c.classList.toggle('sel', c.dataset.rep === card.dataset.rep));
     salesRep = card.dataset.rep;
     document.getElementById('rep-note-name').textContent = salesRep;
@@ -1607,10 +1619,8 @@ function toggleFamily(){
   if(!tree.hidden) tree.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function resetSalesRep(){
-  salesRep = "";
-  repCards.forEach(c=>c.classList.remove('sel'));
   document.getElementById('rep-note').value = "";
-  repNoteWrap.classList.remove('show');
+  showNoRep();
 }
 
 /* ---------- field checks: highlight the exact box that needs fixing ---------- */
@@ -1717,7 +1727,7 @@ form.addEventListener('submit', async (e)=>{
     order_total: `$${grandTotal().toFixed(2)} total ($${orderTotal().toFixed(2)} subtotal + $${taxAmount().toFixed(2)} ${isTaxed() ? "sales tax 5.5% WI" : "sales tax, none (ships to "+state+")"}, free shipping)`,
     payment_method: payment,
     payment_status: "NOT PAID YET when this was sent. Customer was shown the " + (payment==="Square" ? "card" : payment) + " payment step next. Confirm the money landed before shipping.",
-    salesman: salesRep || "(didn't pick one)",
+    salesman: salesRep || "I do not remember / I found you online",
     salesman_note: salesRep ? (document.getElementById('rep-note').value.trim() || "(none)") : "(none)",
     notes: notes || "(none)",
     timestamp: new Date().toLocaleString(),
@@ -1849,6 +1859,12 @@ function showSuccess(name, payload, cardUrl){
         el('li', null, el('span', {class:'n', text:'2'}), "Pay with credit, debit, Apple Pay, or Google Pay. That's it!"))
     ));
     cta.append(bigBtn({url:cardUrl, label:`Pay $${amt} by Card`, sameTab:true}));
+  }else if(payment==="Square"){
+    const fail = el('p', {class:'note-line'});
+    fail.append(document.createTextNode('Your total is $'+amt+'. '));
+    fail.append(el('a', {href:'tel:+14142130084', style:'color:#fff;font-weight:800'}, 'Call or text 414-213-0084'));
+    fail.append(document.createTextNode('.'));
+    cta.append(fail);
   }else{
     const action = payActionFor(payment, grandTotal());
     const guide = payStepsFor(payment, amt);
@@ -1873,6 +1889,8 @@ function showSuccess(name, payload, cardUrl){
   ok.classList.add('show');
   ok.scrollIntoView({behavior:'auto',block:'center'});
   document.getElementById('sticky').classList.remove('show');
+  clearStoredCart();
+  renderCart();
 }
 /* back from Square after paying by card */
 (function(){
@@ -1905,7 +1923,17 @@ document.getElementById('new-order-btn').addEventListener('click',()=>{
 /* ---------- ship-to state: tax is WI-only, so re-total when it changes ---------- */
 document.getElementById('ship-state').addEventListener('change', renderCart);
 
+/* ---------- hide show dates that have already passed ---------- */
+(function(){
+  const today = new Date(); today.setHours(0,0,0,0);
+  document.querySelectorAll('.ns-row[data-date]').forEach(function(row){
+    const d = new Date(row.getAttribute('data-date')+'T00:00:00');
+    if(d < today) row.remove();
+  });
+})();
+
 /* ---------- init ---------- */
+loadCart();
 renderCart();
 </script>
 </body>

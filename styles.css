@@ -1028,6 +1028,11 @@ body.guide .footer{padding-bottom:40px}
 .guide-links a small{display:block;font-weight:600;color:var(--muted);margin-top:4px;font-size:13px;line-height:1.45}
 .guide-links a:hover{border-color:var(--royal)}
 .guide-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.rep-none{
+  display:inline-block;margin:0 0 12px;padding:0;border:0;background:none;cursor:pointer;
+  font:inherit;font-weight:700;font-size:14px;color:var(--royal-deep);text-align:left;
+}
+.rep-none.sel{font-weight:800;text-decoration:underline}
 @media(max-width:520px){
   .hero h1 .h1-lead{font-size:11px;letter-spacing:.15px}
 }
