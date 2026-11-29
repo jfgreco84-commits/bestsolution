@@ -8,13 +8,18 @@
 
 **Date:** 2026-11-29  
 **Branch:** `cursor/independent-audit-chatgpt-e466`  
-**Primary sources:** `index.html`, `styles.css`, guide/FAQ pages, live HTTP checks of all listed URLs, product/order JavaScript path review.
+**Primary sources:** `index.html`, `styles.css`, guide/FAQ pages, live HTTP checks of all listed URLs, product/order JavaScript path review, plus a live Chrome walk (desktop ~1270px and iPhone-width ~390px) that stopped before Place Order.
+
+**Live walk screenshots (local artifacts, not in the site):** `/opt/cursor/artifacts/audit-chatgpt-screens/`  
+(desktop hero `9a3db.webp`, mobile hero `9f857.webp`, mobile stuck on reps `6a5e7.webp`, desktop rep wall `f5d7a.webp` / `b75ff.webp`, validation `a5d8c.webp`, past shows `ec625.webp`, sticky overlap `10092.webp`, hamburger without phone `36ab0.webp`, pay tiles `adc72.webp`).
 
 ---
 
 ## Executive summary
 
 Customers who say buying is confusing are right. The site sells well visually (proof, free shipping, guarantee, phone) but the path to pay is a custom "Build Your Order" kit builder, not a normal shop. A first-time buyer faces **16 SKUs across 5 bands**, **C5 jargon**, a **21-face sales-rep wall** before shipping, then a **submit-then-pay** handoff that changes by state and payment method. The highest-impact fix is not more copy: it is a **3-card shop with one Buy button each**, reps moved after checkout (or behind a small optional link), and one clear pay path.
+
+Live browser testing confirmed the same stuck points: sticky "Go to Cart" lands on the rep grid; mobile needs ~4–5 swipe-lengths before the first shipping field; pay tiles read like Pay buttons; guide "Shop" CTAs dump everyone on Show Special.
 
 ---
 
@@ -34,15 +39,20 @@ Customers who say buying is confusing are right. The site sells well visually (p
 | 8 | Tap gold **Place Order & Pay $X…** | Submit handler ~1660+ (**not exercised in this audit**) |
 | 9 | After submit: separate pay UI (Square / Venmo deep link / Zelle instructions / Cash App / or "Text Justin for My Card Link" if card + non-WI) | `showSuccess` / `payActionFor` ~1552–1867 |
 
-**Rough click count for a normal reorder (desktop):**  
-Shop CTA (1) → pick set (1) → Add to Order (1) → scroll / sticky (1) → skip or pick rep (0–1) → fill ~7 fields → pick pay (1) → Place Order (1) → pay on next screen (1–3).  
+### Live-measured click counts (stopped before submit)
+
+**Desktop (~1270px), one product, intending card pay:** about **13 clicks** (14 with a rep) plus ~80 typed characters before Place Order. Extra steps then happen off-site (Square / Venmo / etc.). Even with sticky jumps, testers still scrolled ~6 times through the rep grid and form.
+
+**Mobile (~390px):** about **14 taps** for the same path. After sticky "Go to Cart", **~4–5 swipe-lengths** of scrolling sit between the jump target and the first shipping field (21 faces in 3 columns, note box, then cart summary, then form).
+
 **Effective decision load:** ~10–18 interactions before money moves, plus jargon decisions (Large vs Small C5, Show Special, Glasses Set).
 
 **Mobile (~390px) extras that hurt:**
-- Hamburger required for most nav (`styles.css` ~88–98).
-- Sticky bar appears when `#order` is out of view; with items it says "Go to Cart · $X ↑" but scrolls to the **rep faces**, not the cart summary (`index.html` ~1473–1476, ~1497–1501).
+- Hamburger required for most nav (`styles.css` ~88–98). **No phone / Call Justin in the hamburger** (live walk).
+- Sticky bar appears when `#order` is out of view; with items it says "Go to Cart · $X ↑" but scrolls to the **rep faces**, not the cart summary (`index.html` ~1473–1476, ~1497–1501). The ↑ glyph implies "up" while checkout is below.
+- Sticky gold bar **overlaps the bottom of product cards** while shopping (live screenshot `10092.webp`).
 - Inside `#order`, CSS puts cart summary above the form on small screens (`styles.css` ~410), but the **rep panel still sits above the whole order grid**, so the first thing after "Build Your Order" is nicknames, not "where do I ship."
-- Cart line items show qty as text only; remove is × only. No +/− in cart (~1450–1458). Easy to overshoot by tapping Add again.
+- Cart line items show qty as text only; remove is × only. No +/− in cart (~1450–1458). Same "×" glyph used for quantity (`×2`) and remove. Qty picker on the card **does not reset after add**, so a second tap can add 2 more by accident (`addToCart` ~1422–1431).
 
 ### Where a normal customer gets stuck
 
@@ -131,6 +141,12 @@ All local `images/` referenced by product cards and HTML: **none missing**. Home
 | Zelle recipient name ≠ brand | `index.html` ~1557, ~1826 | Trust friction (called out in UI, still scary) |
 | `https://fonts.gstatic.com` bare origin HEAD 404 | preconnect only | Harmless; stylesheet still loads from fonts.googleapis.com |
 | README go-live URL still github.io | `README.md` ~13 | Operator confusion only |
+| Guide CTAs **"Shop Best Solution"** / "shop page" → `/#shop` (Show Special first) | All guide pages + `/guides/` | Glass guide talks polish for lenses, then lands on the $100 Show Special; no guide-specific product or price |
+| **`/guides/`** opens on a tall product hero; guide cards need a scroll | `guides/index.html` (live walk) | Looks like the shop, not an index of care guides |
+| Competing badges: Show Special "best deal", Large Sets "Best Value!", 32oz+C5 "Best Value / best seller", 16oz "Most Popular" | Shop bands ~402–419 + card badges | No single recommended choice |
+| Guarantee wording drift: "100% Money-Back" vs footer "100% Satisfaction Guarantee" | Topbar ~306 vs footer ~1177 | Same promise, two names; no time window or how-to-claim |
+| Two optional note fields (rep note + order notes) | ~567–572 and ~621–624 | Easy to put the wrong message in the wrong box |
+| Pay tiles look like Pay buttons; copy "You pay on the very next screen" | ~631–637 | Selection only; real action is gold Place Order |
 
 ### JS buttons (home) that are intentional, not broken
 
@@ -276,6 +292,21 @@ Blurb: `Met us at a show? You can tap their name. If you skip this, your order s
 
 ---
 
+## 7. Live browser walk addendum
+
+Confirmed in Chrome (desktop ~1270px, mobile 390px + iPhone UA). Stopped before Place Order. No Formspree / Square checkout API / payment apps completed.
+
+**What matched the code audit:** rep wall as #1 stuck point; sticky mis-route; free shipping / validation clarity; all listed page links HTTP 200; past November show dates; submit-then-pay confusion for Venmo/Zelle/Cash App.
+
+**Extra live findings worth ranking:**
+1. Mobile sticky overlaps Add buttons while browsing products.  
+2. No Call/Text Justin in header or hamburger (phone only deep in page / order help line).  
+3. Proof (before/after + reviews) sits **below** the order form, so hesitant buyers scroll past checkout to find reassurance.  
+4. Quick-reorder gold chips add instantly with no scroll-to-cart; label says "reorder" to first-timers.  
+5. Field validation UX is strong (plain red messages such as "Add your name so we know who it's for.") and should be preserved when simplifying checkout.
+
+---
+
 ## Safety / testing log
 
 - Did **not** change site code (audit file only).  
@@ -283,6 +314,7 @@ Blurb: `Met us at a show? You can tap their name. If you skip this, your order s
 - Did **not** submit `#order-form` / Formspree.  
 - Did **not** POST `CHECKOUT_API` (`square-checkout`).  
 - Did **not** complete Venmo, Zelle, Cash App, or Square payment.  
+- Live walk exercised cart, qty, reps (optional tap), shipping field focus, pay-tile selection, and empty-form validation only.  
 - HEAD/GET only on public pages; existing merchant Square link was checked as a URL status only. **No new Square payment link URL was created.**
 
 ---
