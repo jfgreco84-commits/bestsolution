@@ -172,10 +172,10 @@
   ]
 }
 </script>
-<title>Jewelry Polish Safe on Opals and Pearls | Best Solution</title>
+<title>Jewelry Cleaner and Jewelry Polish, Safe on Opals and Pearls | Best Solution</title>
 
 <!-- Open Graph / link preview -->
-<meta property="og:title" content="Jewelry Polish Safe on Opals and Pearls | Best Solution">
+<meta property="og:title" content="Jewelry Cleaner and Jewelry Polish, Safe on Opals and Pearls | Best Solution">
 <meta property="og:description" content="Best Solution is a jewelry polish and jewelry cleaner trusted since 1985. Safe on opals and pearls. No ammonia, no acid, no abrasives. Also a glass polish for eyeglasses, mirrors, and glass. Free shipping.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bestsolutionpolish.com/">
@@ -185,7 +185,7 @@
 <meta property="og:image:width" content="1734">
 <meta property="og:image:height" content="907">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Jewelry Polish Safe on Opals and Pearls | Best Solution">
+<meta name="twitter:title" content="Jewelry Cleaner and Jewelry Polish, Safe on Opals and Pearls | Best Solution">
 <meta name="twitter:description" content="Best Solution is a jewelry polish and jewelry cleaner trusted since 1985. Safe on opals and pearls. No ammonia, no acid, no abrasives. Also a glass polish for eyeglasses, mirrors, and glass. Free shipping.">
 <meta name="twitter:image" content="https://bestsolutionpolish.com/images/share-violet-gold.jpg">
 <meta name="theme-color" content="#4B0879">
@@ -339,7 +339,7 @@
       <div>
         <span class="hero-badge">The jewelry cleaner trusted at shows since 1985</span>
         <h1>Make your jewelry look like the day you got it.</h1>
-        <p class="h-shine">Spray it on, brush, rinse. Rings, chains, watches, and eyeglasses shine in seconds. Safe on every stone, even opals and pearls. No acid, no ammonia, and nothing gritty.</p>
+        <p class="h-shine">This jewelry cleaner is simple: spray it on, brush, rinse. Rings, chains, watches, and eyeglasses shine in seconds. Safe on every stone, even opals and pearls. No acid, no ammonia, and nothing gritty.</p>
         <div class="hero-ctas" id="hero-ctas">
           <a class="btn btn-primary" href="#order" onclick="buyNow('b16L')">Buy the $55 set</a>
           <a class="btn btn-ghost" href="tel:+14142130084">Call or text 414-213-0084</a>
@@ -1249,6 +1249,8 @@
     </div>
     <p class="footer-guides">
       <a href="/guides/">Care guides</a> &middot;
+      <a href="/jewelry-cleaner/">Jewelry cleaner</a> &middot;
+      <a href="/jewelry-polish/">Jewelry polish</a> &middot;
       <a href="/how-to-clean-gold-jewelry/">Gold</a> &middot;
       <a href="/how-to-clean-silver/">Silver</a> &middot;
       <a href="/how-to-clean-opals-and-pearls/">Opals and pearls</a> &middot;
@@ -2020,7 +2022,18 @@ document.getElementById('ship-state').addEventListener('change', renderCart);
 
 /* ---------- init ---------- */
 loadCart();
-renderCart();
+(function(){
+  let buy = "";
+  try{ buy = new URLSearchParams(location.search).get("buy") || ""; }catch(e){}
+  if(buy && ALL[buy]){
+    cart[buy] = (cart[buy] || 0) + 1;
+    try{ history.replaceState(null, "", "/"); }catch(e){}
+    renderCart();
+    goCheckout();
+    return;
+  }
+  renderCart();
+})();
 </script>
 </body>
 </html>
