@@ -1225,7 +1225,16 @@ const TAX_RATE = 0.055;                // 5.5% Wisconsin sales tax
 const TAX_STATE = "WI";                // only orders shipping to Wisconsin are taxed
 function shipState(){ const s = document.getElementById('ship-state'); return s ? s.value : ""; }
 function isTaxed(){ return shipState() === TAX_STATE; }
-function taxAmount(){ return isTaxed() ? Math.round(orderTotal() * TAX_RATE * 100) / 100 : 0; }
+/* Square rounds a half cent to the even cent ($55.00 -> $3.02 tax, not $3.03). Match it,
+   so the total on the gold button is the total Square charges, to the penny. */
+function taxAmount(){
+  if(!isTaxed()) return 0;
+  const raw = Math.round(orderTotal() * TAX_RATE * 100000) / 1000;   // cents, 3 decimals
+  let c = Math.floor(raw);
+  const frac = Math.round((raw - c) * 1000);
+  if(frac > 500 || (frac === 500 && c % 2 === 1)) c += 1;
+  return c / 100;
+}
 function grandTotal(){ return Math.round((orderTotal() + taxAmount() + SHIP) * 100) / 100; }
 
 /* ---------- mobile nav ---------- */
