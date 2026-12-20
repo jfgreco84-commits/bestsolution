@@ -1,30 +1,25 @@
-# Square exact-amount card checkout
+# Square checkout function
 
-**What it does:** when a customer picks Credit / Debit Card and taps the gold button,
-the site sends the cart here, this builds a Square payment link for the exact order
-(with WI sales tax when it ships to Wisconsin), and the customer lands on Square's
-secure page with the total already filled in. No typing an amount. No waiting on a text.
+Runs on the Supabase project `froggy-money` as the Edge Function `square-checkout`
+(Verify JWT off). `CHECKOUT_API` in `index.html` points at it.
 
-**Status: deployed and wired to the site.** It runs on the Supabase project
-`froggy-money` as the Edge Function `square-checkout` (Verify JWT off), and
-`CHECKOUT_API` in `index.html` points at it. It does nothing until the Square token
-is added. Until then, and any time it errors, card orders use the older flow.
+**START** (default): the site sends the cart and ship-to. This builds a Square payment link
+for the exact order, emails Justin `Checkout started, NOT PAID` with the pay link, and
+returns `{ url, order_id, ref, emailed }`.
 
-## The one step left
+**CONFIRM** (`{ action: "confirm", order_id, notify }`): asks Square whether the order is
+paid. When it is and `notify` is true, emails Justin `PAID ORDER #ref` built from Square's
+own record. Returns `{ paid, total, ref, emailed }`.
 
-1. **Square token.** developer.squareup.com > Apps > create an app (any name) >
-   Credentials > **Production** > copy the Access token.
-2. **Add the secret** in Supabase > Edge Functions > Secrets:
-   `SQUARE_ACCESS_TOKEN` = that token. Never paste it into a file or a chat.
-3. **Test it** with a real small card order on the site, then refund it in Square.
+When `emailed` comes back false the site sends that email from the browser instead.
 
-To change the function, edit `index.ts` and redeploy it under the same name.
+## Secrets (Supabase > Edge Functions > Secrets)
+
+- `SQUARE_ACCESS_TOKEN` required. Square production access token. Never in a file or chat.
+- `SQUARE_LOCATION_ID` optional.
 
 ## Keep in step
 
-Prices are repeated in `index.ts` (the `PRICES` table) so a customer cannot change a
-price from their browser. **Change a price in `index.html`, change it here too**, then
-redeploy.
-
-If the function is down or errors, the site falls back to the older card flow on its
-own, so an order is never lost.
+Prices are repeated in `index.ts` (the `PRICES` table) so a customer cannot change a price
+from their browser. **Change a price in `index.html`, change it here too**, then redeploy
+under the same name.

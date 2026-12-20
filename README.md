@@ -2,8 +2,7 @@
 
 A single-file customer reorder page for **Best Solution** polish & C5 lotion
 (Dot Dynasty LLC). Text the link to customers between shows. They pick bundles,
-choose how they want to pay, and submit. Justin gets the order by email, then
-confirms shipping and collects payment manually.
+enter a shipping address, and pay by card on Square's secure checkout.
 
 ## Go live (5 minutes, free)
 
@@ -33,19 +32,26 @@ Until then, the order button shows a friendly message and lets the customer
 
 ## How ordering and payment work
 
-Step 1 is the shipping form: name, phone or email, **street, city, state, ZIP as
-separate required boxes** (the order will not send without city and a 5-digit ZIP).
-Step 2 is the payment pick. The gold button says exactly what happens next, for
-example "Place Order & Pay $70.00 by Card".
+One path, the same as any online store: cart, shipping form, pay, confirmation.
 
-The order email goes out first (Formspree), then the customer sees the payment step:
-Venmo and Cash App open with the total filled in, Zelle shows who to send to, card
-goes to Square. **The email always says NOT PAID YET. Confirm the money before shipping.**
+1. The customer fills in the shipping form and taps **Continue to Secure Checkout**.
+2. The site sends the cart to the checkout function (`supabase/functions/square-checkout/`),
+   which builds a Square payment link for the exact total (WI sales tax when it ships to
+   Wisconsin) and sends the customer straight to Square's page. Card, Apple Pay, Google Pay.
+3. Square sends them back to the site. The site asks the function whether Square really has
+   the money, then shows **Order Confirmed** with an order number.
 
-Card today: Wisconsin orders open the Square link and type the amount. Out-of-state
-orders get a one-tap "Text Justin for my card link" button. The fix for both is the
-exact-amount Square checkout in `supabase/functions/square-checkout/` (deployed, waiting
-on the Square token, see its README).
+**Nothing is an order until Square says it is paid.** Justin gets two emails per sale:
+
+- `Checkout started, NOT PAID` when the customer leaves for Square. It carries the pay link.
+  If no PAID email follows, they left before paying. Text them that link.
+- `PAID ORDER #XXXXXX` when the money lands. Ship off this one only.
+
+If the function is down the customer is told nothing was charged and to call, and Justin
+gets a `CHECKOUT PROBLEM` email with their details.
+
+A customer who leaves Square without paying and comes back to the site sees a
+"Finish Checkout" banner that reopens the same Square page.
 
 ## Prices
 

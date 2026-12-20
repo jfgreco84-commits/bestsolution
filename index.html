@@ -100,7 +100,7 @@
           "name": "How do I order and pay?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Add your products, enter your shipping address, and pick how you want to pay: card, Venmo, Zelle, or Cash App. Tap the gold button and the next screen takes you straight to payment. Card payments are completed on Square's secure checkout. Rather order by phone? Call or text Justin at 414-213-0084."
+            "text": "Add your products, enter your shipping address, and tap the gold checkout button. You pay on Square's secure checkout with a credit or debit card, Apple Pay, or Google Pay, and your receipt is emailed the moment you pay. Rather order by phone? Call or text Justin at 414-213-0084."
           }
         },
         {
@@ -580,7 +580,7 @@
 
         <div class="order-grid">
 
-          <!-- LEFT: shipping info, then payment, then one button -->
+          <!-- LEFT: shipping info, then one button to Square's secure checkout -->
           <div>
             <form id="order-form" novalidate>
               <div class="panel">
@@ -630,21 +630,22 @@
               </div>
 
               <div class="panel" id="pay-panel" style="margin-top:20px">
-                <div class="panel-head"><span class="step-n">2</span> How Would You Like to Pay?</div>
+                <div class="panel-head"><span class="step-n">2</span> Secure Checkout</div>
                 <div class="panel-body">
-                  <div class="pay-grid" id="pay-grid" role="group" aria-label="Payment method">
-                    <button type="button" class="pay-btn" data-pay="Square" aria-pressed="false">Credit / Debit Card<small>secure Square checkout</small></button>
-                    <button type="button" class="pay-btn" data-pay="Venmo" aria-pressed="false">Venmo</button>
-                    <button type="button" class="pay-btn" data-pay="Zelle" aria-pressed="false">Zelle</button>
-                    <button type="button" class="pay-btn" data-pay="Cash App" aria-pressed="false">Cash App</button>
+                  <div class="secure-box">
+                    <b>Pay on Square's secure checkout</b>
+                    <span>Your total is already filled in on the next screen. Your card details never touch this site.</span>
+                    <ul class="pay-marks" aria-label="Ways to pay">
+                      <li>Visa</li><li>Mastercard</li><li>Amex</li><li>Discover</li><li>Apple Pay</li><li>Google Pay</li>
+                    </ul>
                   </div>
-                  <p class="pay-note" id="pay-note">Tap one. You pay on the very next screen.</p>
                   <div class="guarantee">
                     <svg><use href="#i-medal"/></svg>
                     <span><b>100% Money-Back Guarantee</b><small>Love it or your money back. That's a promise.</small></span>
                   </div>
                   <div class="msg err" id="err-msg" role="alert"></div>
-                  <button type="submit" class="btn btn-order" id="submit-btn">Place My Order</button>
+                  <button type="submit" class="btn btn-order" id="submit-btn">Continue to Secure Checkout</button>
+                  <p class="pay-note" id="pay-note">You are not charged until you confirm on the next screen. Your receipt is emailed the moment you pay.</p>
                   <div class="hint help-line">Stuck? Call or text Justin: <a href="tel:+14142130084">414-213-0084</a>. He'll take your order by phone.</div>
                 </div>
               </div>
@@ -652,11 +653,11 @@
 
             <!-- SUCCESS -->
             <section class="success" id="success" aria-live="polite">
-              <div class="check">&#10003;</div>
-              <h2>Order Received!</h2>
-              <p id="ok-line">Thanks <span id="ok-name">friend</span>, your order is in. <strong>One last step: pay below</strong> and Justin mails it out with free shipping.</p>
-              <div id="pay-cta" style="margin:16px 0 4px"></div>
-              <p class="note-line" id="ok-help" style="font-size:13px">Trouble paying? Call or text Justin at <a href="tel:+14142130084" style="color:#fff">414-213-0084</a>.</p>
+              <div class="check" id="ok-check">&#10003;</div>
+              <h2 id="ok-title">Order Confirmed!</h2>
+              <p id="ok-line"></p>
+              <div id="ok-body" style="margin:16px 0 4px"></div>
+              <p class="note-line" id="ok-help" style="font-size:13px">Questions? Call or text Justin at <a href="tel:+14142130084" style="color:#fff">414-213-0084</a>.</p>
               <p class="note-line">Love it? Tell a friend!</p>
               <div class="share-wrap" style="margin:8px 0 0"><button type="button" class="btn-share" style="background:#fff;border-color:#fff" onclick="shareSite(this)">&#128241; Share With a Friend</button></div>
               <button type="button" class="btn" id="new-order-btn">Place Another Order</button>
@@ -1020,7 +1021,7 @@
         <div class="faq">
           <details><summary>What jewelry polish is safe for opals and pearls?</summary><div class="a">Best Solution polish contains no acid, no ammonia, and no abrasives, so there is nothing in it to dry out, etch, or damage soft, porous stones. It is safe on opals, pearls, turquoise, coral, amber, and other delicate gems that typical jewelry cleaners can ruin. <a href="/how-to-clean-opals-and-pearls/">See how to clean opals and pearls</a>.</div></details>
           <details><summary>Does Best Solution work on eyeglasses and glass?</summary><div class="a">Yes. Best Solution is a glass polish too. Sprayed on eyeglasses or sunglasses it leaves no fog and no smudges, and it works on mirrors, screens, and windshields. <a href="/glass-polish/">Read the glass polish guide</a>.</div></details>
-          <details><summary>How do I order and pay?</summary><div class="a">Add your products, enter your shipping address, and pick how you want to pay: card, Venmo, Zelle, or Cash App. Tap the gold button and the next screen takes you straight to payment. Card payments are completed on Square's secure checkout. Rather order by phone? Call or text Justin at <a href="tel:+14142130084">414-213-0084</a>.</div></details>
+          <details><summary>How do I order and pay?</summary><div class="a">Add your products, enter your shipping address, and tap the gold checkout button. You pay on Square's secure checkout with a credit or debit card, Apple Pay, or Google Pay, and your receipt is emailed the moment you pay. Rather order by phone? Call or text Justin at <a href="tel:+14142130084">414-213-0084</a>.</div></details>
           <details><summary>How does shipping work?</summary><div class="a"><strong>Shipping is free on every order.</strong> Paid orders ship the same or next day. Questions about your order? Call or text Justin at <a href="tel:+14142130084">414-213-0084</a>.</div></details>
           <details><summary>Which product should I choose?</summary><div class="a">Choose the <strong>purple polish</strong> for jewelry, eyeglasses, mirrors, and glass. Choose <strong>C5 restoration lotion</strong> for tarnish and oxidation on precious and pure metals. A set gives you both. See <a href="#how-it-works">how to use them</a>.</div></details>
           <details><summary>What is C5?</summary><div class="a">C5 is our <strong>fine metal restoration lotion</strong>. Use a small amount on a soft cloth to work on tarnish and oxidation, then polish immediately. Shake well before use. It is intended for precious and pure metals, not costume jewelry.</div></details>
@@ -1214,16 +1215,26 @@
 
 <script>
 const FORMSPREE_ID = "xykqyrnz";
-/* SQUARE EXACT-AMOUNT CARD CHECKOUT (see supabase/functions/square-checkout/README.md)
-   Paste the function URL here to turn it on. The customer then goes straight to Square
-   with the exact total already filled in. Leave "" and card orders use the older flow. */
+/* SQUARE CHECKOUT (see supabase/functions/square-checkout/README.md)
+   The gold button sends the cart here, gets back a Square payment link for the exact
+   total, and sends the customer straight to it. Nothing counts as an order until Square
+   says it is paid. */
 const CHECKOUT_API = "https://ylotwhvkrlobrpdmngul.supabase.co/functions/v1/square-checkout";
 const SHIP = 0;                        // FREE shipping (built into prices)
 const TAX_RATE = 0.055;                // 5.5% Wisconsin sales tax
 const TAX_STATE = "WI";                // only orders shipping to Wisconsin are taxed
 function shipState(){ const s = document.getElementById('ship-state'); return s ? s.value : ""; }
 function isTaxed(){ return shipState() === TAX_STATE; }
-function taxAmount(){ return isTaxed() ? Math.round(orderTotal() * TAX_RATE * 100) / 100 : 0; }
+/* Square rounds a half cent to the even cent ($55.00 -> $3.02 tax, not $3.03). Match it,
+   so the total on the gold button is the total Square charges, to the penny. */
+function taxAmount(){
+  if(!isTaxed()) return 0;
+  const raw = Math.round(orderTotal() * TAX_RATE * 100000) / 1000;   // cents, 3 decimals
+  let c = Math.floor(raw);
+  const frac = Math.round((raw - c) * 1000);
+  if(frac > 500 || (frac === 500 && c % 2 === 1)) c += 1;
+  return c / 100;
+}
 function grandTotal(){ return Math.round((orderTotal() + taxAmount() + SHIP) * 100) / 100; }
 
 /* ---------- mobile nav ---------- */
@@ -1377,7 +1388,6 @@ const ALL = {};
 /* ---------- state ---------- */
 const cart = {};        // id -> qty
 const pickerQty = {};   // id -> chosen qty before add
-let payment = "";
 
 /* ---------- build a product card ---------- */
 function productCard(p){
@@ -1529,30 +1539,12 @@ function quickPick(kind){
   window._paintSticky();
 })();
 
-/* ---------- payment selector ---------- */
-const PAY_WORDS = {"Square":"by Card", "Venmo":"with Venmo", "Zelle":"with Zelle", "Cash App":"with Cash App"};
-const PAY_NOTES = {
-  "Square":"Card it is. The next screen takes you to Square's secure checkout. No card numbers are typed on this page.",
-  "Venmo":"Venmo it is. The next screen has a button that opens Venmo with your total filled in.",
-  "Zelle":"Zelle it is. The next screen shows exactly who to send it to.",
-  "Cash App":"Cash App it is. The next screen has a button that opens Cash App with your total filled in."
-};
-document.querySelectorAll('.pay-btn').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    document.querySelectorAll('.pay-btn').forEach(b=>{ b.classList.remove('active'); b.setAttribute('aria-pressed','false'); });
-    btn.classList.add('active'); btn.setAttribute('aria-pressed','true'); payment = btn.dataset.pay;
-    document.getElementById('pay-grid').classList.remove('bad');
-    document.getElementById('pay-note').textContent = PAY_NOTES[payment];
-    updateSubmitLabel();
-  });
-});
 /* the gold button always says exactly what happens next and for how much */
 function updateSubmitLabel(){
   const btn = document.getElementById('submit-btn');
   if(!btn || btn.disabled) return;
   const t = orderTotal();
-  btn.textContent = (t>0 && payment) ? `Place Order & Pay $${grandTotal().toFixed(2)} ${PAY_WORDS[payment]}`
-                  : t>0 ? `Place My Order · $${grandTotal().toFixed(2)}` : "Place My Order";
+  btn.textContent = t>0 ? `Continue to Secure Checkout \u00b7 $${grandTotal().toFixed(2)}` : "Continue to Secure Checkout";
 }
 
 /* ---------- order helpers ---------- */
@@ -1562,21 +1554,6 @@ function orderItemsText(){
 }
 function orderTotal(){
   return Object.keys(cart).reduce((t,id)=>t+ALL[id].price*cart[id],0);
-}
-
-/* ---------- payment handles (public, safe to ship) ---------- */
-const PAY_HANDLES = {
-  venmo:  "Justin-Greco-12",        // venmo.com/Justin-Greco-12
-  cashapp:"DOTDynastyLLC2025",      // $DOTDynastyLLC2025
-  zelle:  "jfgreco84@gmail.com"     // Zelle email (Justin Greco)
-};
-function payActionFor(method, total){
-  const amt  = total.toFixed(2);
-  const note = encodeURIComponent("Best Solution order");
-  if(method==="Venmo")    return {url:`https://venmo.com/${PAY_HANDLES.venmo}?txn=pay&amount=${amt}&note=${note}`, label:`Pay $${amt} with Venmo`};
-  if(method==="Cash App") return {url:`https://cash.app/$${PAY_HANDLES.cashapp}/${amt}`, label:`Pay $${amt} with Cash App`};
-  if(method==="Zelle")    return {text:`To pay by Zelle: open your bank app, choose Zelle, and send $${amt} to ${PAY_HANDLES.zelle}. The name on the account is Justin Greco, not Best Solution.`};
-  return null;
 }
 
 /* ---------- error message (safe DOM) ---------- */
@@ -1647,28 +1624,53 @@ function shipToText(name){
   return `${name}\n${line1}\n${v('city')}, ${shipState()} ${v('zip')}`;
 }
 
-/* ---------- Square exact-amount card checkout ---------- */
-async function startCardCheckout(info){
-  if(!CHECKOUT_API) return null;
-  const ctl = new AbortController(); const timer = setTimeout(()=>ctl.abort(), 15000);
+/* ---------- Square checkout: talk to the checkout function ---------- */
+const SQUARE_URL_OK = /^https:\/\/([a-z0-9-]+\.)*(square\.link|squareup\.com)\//;
+async function checkoutCall(body, ms){
+  const ctl = new AbortController(); const timer = setTimeout(()=>ctl.abort(), ms || 15000);
   try{
     const res = await fetch(CHECKOUT_API,{
       method:"POST", signal:ctl.signal,
       headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({
-        items:Object.keys(cart).filter(id=>cart[id]>0).map(id=>({id:id, qty:cart[id]})),
-        name:info.name, email:info.email, phone:info.phone,
-        address:{street:info.street, apt:info.apt, city:info.city, state:info.state, zip:info.zip}
-      })
+      body:JSON.stringify(body)
     });
     if(!res.ok) return null;
-    const data = await res.json();
-    return (data && typeof data.url === "string" && /^https:\/\/([a-z0-9-]+\.)*(square\.link|squareup\.com)\//.test(data.url)) ? data.url : null;
+    return await res.json();
   }catch(e){ return null; }
   finally{ clearTimeout(timer); }
 }
+/* email Justin from the browser. Only used when the checkout function could not. Never throws. */
+async function emailJustin(fields){
+  if(FORMSPREE_ID === "YOUR_FORM_ID") return false;
+  const ctl = new AbortController(); const timer = setTimeout(()=>ctl.abort(), 5000);
+  try{
+    const res = await fetch("https://formspree.io/f/"+FORMSPREE_ID,{
+      method:"POST", signal:ctl.signal, keepalive:true,
+      headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify(fields)
+    });
+    return res.ok;
+  }catch(e){ return false; }
+  finally{ clearTimeout(timer); }
+}
 
-/* ---------- submit ---------- */
+/* ---------- the checkout in progress (kept on this device until it is paid) ---------- */
+const PENDING_KEY = 'bs-checkout-v1';
+const PENDING_MAX_AGE = 3 * 24 * 60 * 60 * 1000;   // offer to finish it for 3 days
+function savePending(o){ try{ localStorage.setItem(PENDING_KEY, JSON.stringify(o)); }catch(e){} }
+function loadPending(){
+  try{
+    const o = JSON.parse(localStorage.getItem(PENDING_KEY) || 'null');
+    if(!o || !o.order_id || !SQUARE_URL_OK.test(o.url || "")) return null;
+    if(Date.now() - (o.ts || 0) > PENDING_MAX_AGE){ clearPending(); return null; }
+    return o;
+  }catch(e){ return null; }
+}
+function clearPending(){ try{ localStorage.removeItem(PENDING_KEY); }catch(e){} }
+function wasNotified(id){ try{ return localStorage.getItem('bs-paid-'+id) === '1'; }catch(e){ return false; } }
+function markNotified(id){ try{ localStorage.setItem('bs-paid-'+id, '1'); }catch(e){} }
+
+/* ---------- submit: validate, then straight to Square ---------- */
 const form = document.getElementById('order-form');
 form.addEventListener('submit', async (e)=>{
   e.preventDefault(); clearErr();
@@ -1706,96 +1708,72 @@ form.addEventListener('submit', async (e)=>{
     try{ bad[0].focus({preventScroll:true}); }catch(_){}
     return;
   }
-  if(!payment){
-    document.getElementById('pay-grid').classList.add('bad');
-    showErrText("Last thing: tap how you'd like to pay (Card, Venmo, Zelle, or Cash App).");
-    document.getElementById('pay-panel').scrollIntoView({behavior:'auto',block:'center'});
-    return;
-  }
 
   const contact = [phone && ("Phone: "+phone), email && ("Email: "+email)].filter(Boolean).join("  |  ");
   const shipTo = shipToText(name);
-  const payload = {
+  const total = grandTotal().toFixed(2);
+  const repNote = salesRep ? document.getElementById('rep-note').value.trim() : "";
+  /* what Justin needs to see, used only if the checkout function could not email him itself */
+  const details = {
     customer_name: name,
     customer_contact: contact,
     shipping_address: shipTo,
-    ship_street: street + (apt ? ", " + apt : ""),
-    ship_city: city,
-    ship_state: state,
-    ship_zip: zip,
     order_items: orderItemsText(),
-    order_total: `$${grandTotal().toFixed(2)} total ($${orderTotal().toFixed(2)} subtotal + $${taxAmount().toFixed(2)} ${isTaxed() ? "sales tax 5.5% WI" : "sales tax, none (ships to "+state+")"}, free shipping)`,
-    payment_method: payment,
-    payment_status: "NOT PAID YET when this was sent. Customer was shown the " + (payment==="Square" ? "card" : payment) + " payment step next. Confirm the money landed before shipping.",
+    order_total: `$${total} total ($${orderTotal().toFixed(2)} subtotal + $${taxAmount().toFixed(2)} ${isTaxed() ? "sales tax 5.5% WI" : "sales tax, none (ships to "+state+")"}, free shipping)`,
     salesman: salesRep || "I do not remember / I found you online",
-    salesman_note: salesRep ? (document.getElementById('rep-note').value.trim() || "(none)") : "(none)",
+    salesman_note: repNote || "(none)",
     notes: notes || "(none)",
-    timestamp: new Date().toLocaleString(),
-    _subject: `New Best Solution order: ${name}, ${city} ${state} ($${grandTotal().toFixed(2)})`
+    timestamp: new Date().toLocaleString()
   };
-  if(emailOk) payload._replyto = email;
+  if(emailOk) details._replyto = email;
 
   const btn = document.getElementById('submit-btn');
-  const unlock = ()=>{ btn.disabled = false; updateSubmitLabel(); };
-  btn.disabled = true; btn.textContent = "Sending...";
+  btn.disabled = true; btn.textContent = "Opening secure checkout...";
 
-  if(FORMSPREE_ID === "YOUR_FORM_ID"){
-    unlock();
-    return failWithCopy(payload, "This order page isn't connected to Justin's inbox yet.");
-  }
-
-  try{
-    const res = await fetch("https://formspree.io/f/"+FORMSPREE_ID,{
-      method:"POST",
-      headers:{"Content-Type":"application/json","Accept":"application/json"},
-      body:JSON.stringify(payload)
-    });
-    if(res.ok){
-      let cardUrl = null;
-      if(payment==="Square" && CHECKOUT_API){
-        btn.textContent = "Opening secure checkout...";
-        cardUrl = await startCardCheckout({name, email:emailOk?email:"", phone, street, apt, city, state, zip});
-      }
-      showSuccess(name, payload, cardUrl);
-      if(cardUrl) setTimeout(()=>{ window.location.href = cardUrl; }, 900);
-    }else{
-      unlock();
-      failWithCopy(payload, "Something went wrong sending your order.");
-    }
-  }catch(err){
-    unlock();
-    failWithCopy(payload, "Couldn't reach the server (check your connection).");
-  }
-});
-
-/* ---------- error w/ copy fallback (safe DOM) ---------- */
-function failWithCopy(payload, lead){
-  const txt =
-`NEW BEST SOLUTION ORDER
-Name: ${payload.customer_name}
-Contact: ${payload.customer_contact}
-Ship to: ${payload.shipping_address.replace(/\n/g, ", ")}
-Items: ${payload.order_items}
-Total: ${payload.order_total}
-Pay: ${payload.payment_method}
-Salesman: ${payload.salesman}
-Note to salesman: ${payload.salesman_note}
-Notes: ${payload.notes}
-Time: ${payload.timestamp}`;
-  const copyBtn = el('button', {type:'button'}, 'Copy My Order');
-  copyBtn.addEventListener('click',()=>{
-    const done = ()=>{ copyBtn.textContent = "Copied! ✓"; };
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(txt).then(done, ()=>legacyCopy(txt, done));
-    } else { legacyCopy(txt, done); }
+  const co = await checkoutCall({
+    notify:true,
+    items:Object.keys(cart).filter(id=>cart[id]>0).map(id=>({id:id, qty:cart[id]})),
+    name:name, email:emailOk?email:"", phone:phone, notes:notes,
+    salesman:salesRep, salesman_note:repNote,
+    address:{street:street, apt:apt, city:city, state:state, zip:zip}
   });
+
+  if(co && typeof co.url === "string" && SQUARE_URL_OK.test(co.url)){
+    savePending({order_id:co.order_id || "", ref:co.ref || "", url:co.url, total:total, ts:Date.now(),
+      first:(name.split(' ')[0] || ""), items:details.order_items, ship:shipTo.replace(/\n/g, ", "), details:details});
+    if(!co.emailed){
+      await emailJustin(Object.assign({
+        _subject:`Checkout started, NOT PAID: ${name}, ${city} ${state} ($${total})`,
+        payment_status:"NOT PAID. This is NOT an order yet. The customer was sent to Square's card page. You get a second email that says PAID ORDER when the money lands. Do not ship off this email.",
+        if_no_paid_email_in_an_hour:"They left before paying. Text or email them the pay link below. It is their exact cart and total.",
+        pay_link:co.url
+      }, details));
+    }
+    window.location.href = co.url;
+    return;   /* button stays locked while the browser leaves. pageshow unlocks it if they come back. */
+  }
+
+  /* could not open Square. Nothing was charged. Tell the customer plainly and tell Justin. */
+  await emailJustin(Object.assign({
+    _subject:`CHECKOUT PROBLEM, call this customer: ${name}, ${city} ${state} ($${total})`,
+    payment_status:"NOT PAID. The site could not open Square's card page for this customer, so they could not pay. Call or text them to take the order."
+  }, details));
+  btn.disabled = false; updateSubmitLabel();
   errBox.replaceChildren(
-    document.createTextNode(lead + " Copy your order and text it to Justin at 414-213-0084, or just call, so nothing is lost."),
-    el('br'),
-    copyBtn
+    document.createTextNode("We couldn't open the secure checkout just now. Nothing was charged. Tap the gold button to try again, or call or text Justin at "),
+    el('a', {href:'tel:+14142130084'}, '414-213-0084'),
+    document.createTextNode(" and he'll take your order by phone.")
   );
   errBox.classList.add('show');
-}
+});
+/* coming back with the Back button: unlock the button and offer to finish */
+window.addEventListener('pageshow', (e)=>{
+  if(!e.persisted) return;
+  const btn = document.getElementById('submit-btn');
+  btn.disabled = false; updateSubmitLabel();
+  checkPending();
+});
+
 function legacyCopy(txt, done){
   const ta = document.createElement('textarea');
   ta.value = txt; document.body.appendChild(ta); ta.select();
@@ -1817,103 +1795,135 @@ function shareSite(btn){
   } else { legacyCopy(url, done); }
 }
 
-/* ---------- easy payment steps per method ---------- */
-function payStepsFor(method, amt){
-  if(method==="Square" && !isTaxed()) return {title:"Pay by card · 2 easy steps", steps:[
-    `Tap the gold button below to text Justin. He sends back a secure Square card link for exactly $${grandTotal().toFixed(2)} (no sales tax, it ships outside Wisconsin).`,
-    "Tap that link and pay with credit, debit, Apple Pay, or Google Pay. Or just call and pay by phone."]};
-  if(method==="Square")   return {title:"Pay by card · 3 easy steps", steps:[
-    "Tap the gold PAY BY CARD button below.",
-    `Square's secure page opens. Enter your full total: $${grandTotal().toFixed(2)}. The 5.5% sales tax ($${taxAmount().toFixed(2)}) is already included.`,
-    "Pay with credit, debit, Apple Pay, or Google Pay. That's it!"]};
-  if(method==="Venmo")    return {title:"Pay with Venmo · 3 easy steps", steps:[
-    "Tap the gold VENMO button below.",
-    `Venmo opens with your $${amt} already filled in for Justin (@${PAY_HANDLES.venmo}).`,
-    "Tap Pay to finish. That's it!"]};
-  if(method==="Cash App") return {title:"Pay with Cash App · 3 easy steps", steps:[
-    "Tap the gold CASH APP button below.",
-    `Cash App opens with your $${amt} ready to send to $${PAY_HANDLES.cashapp}.`,
-    "Confirm to finish. That's it!"]};
-  if(method==="Zelle")    return {title:"Pay with Zelle · 3 easy steps", steps:[
-    "Open your bank's app and choose Zelle.",
-    `Add Justin as a recipient: ${PAY_HANDLES.zelle}. The name will show as Justin Greco (not Best Solution).`,
-    `Send your total: $${amt}. That's it!`]};
-  return null;
-}
-
-/* ---------- success ---------- */
-function showSuccess(name, payload, cardUrl){
-  document.getElementById('ok-name').textContent = (name.split(' ')[0] || "friend");
-  const cta = document.getElementById('pay-cta');
-  cta.replaceChildren();
-  const amt = grandTotal().toFixed(2);
-  const bigBtn = (a)=>el('a', Object.assign({class:'btn btn-order', href:a.url,
-      style:'display:flex;align-items:center;justify-content:center;text-decoration:none'},
-      a.sameTab ? {} : {target:'_blank', rel:'noopener'}), a.label);
-  if(cardUrl){
-    /* exact-amount Square checkout: we send them there automatically, button is the backup */
-    cta.append(el('div', {class:'pay-steps'},
-      el('span', {class:'ps-title', text:'Opening secure card checkout...'}),
-      el('ol', null,
-        el('li', null, el('span', {class:'n', text:'1'}), `Square's secure page opens with your $${amt} total already filled in.`),
-        el('li', null, el('span', {class:'n', text:'2'}), "Pay with credit, debit, Apple Pay, or Google Pay. That's it!"))
-    ));
-    cta.append(bigBtn({url:cardUrl, label:`Pay $${amt} by Card`, sameTab:true}));
-  }else if(payment==="Square"){
-    const fail = el('p', {class:'note-line'});
-    fail.append(document.createTextNode('Your total is $'+amt+'. '));
-    fail.append(el('a', {href:'tel:+14142130084', style:'color:#fff;font-weight:800'}, 'Call or text 414-213-0084'));
-    fail.append(document.createTextNode('.'));
-    cta.append(fail);
-  }else{
-    const action = payActionFor(payment, grandTotal());
-    const guide = payStepsFor(payment, amt);
-    if(guide){
-      cta.append(el('div', {class:'pay-steps'},
-        el('span', {class:'ps-title', text:guide.title}),
-        el('ol', null, guide.steps.map((s,i)=>el('li', null, el('span', {class:'n', text:String(i+1)}), s)))
-      ));
-    }
-    if(action && action.url) cta.append(bigBtn(action));
-    if(action && action.alt) cta.append(el('a', {class:'btn', href:action.alt.url,
-      style:'display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:10px'}, action.alt.label));
-  }
-  if(payload){
-    cta.append(el('div', {class:'ok-summary',
-      text:`Your order: ${payload.order_items}\nTotal: $${amt}\nShipping to: ${payload.shipping_address.replace(/\n/g, ", ")}`}));
-  }
-  cta.append(el('p', {class:'note-line', style:'font-size:12.5px;margin-top:10px',
-    text:'Already paid? You’re all set. Your order ships the same or next day.'}));
-  form.style.display = 'none';
+let pendingBusy = false;
+/* ---------- the confirmation screen ---------- */
+function showPanel(state, o){
+  /* state: "checking" | "paid" | "unpaid" | "unsure" */
+  o = o || {};
   const ok = document.getElementById('success');
+  const check = document.getElementById('ok-check');
+  const title = document.getElementById('ok-title');
+  const line = document.getElementById('ok-line');
+  const body = document.getElementById('ok-body');
+  body.replaceChildren();
+  const first = o.first || "friend";
+  const summary = ()=>{
+    if(!o.items) return;
+    body.append(el('div', {class:'ok-summary',
+      text:(o.ref ? `Order #${o.ref}\n` : "") + `${o.items}\nTotal: $${o.total}` + (o.ship ? `\nShipping to: ${o.ship}` : "")}));
+  };
+  if(state==="checking"){
+    check.textContent = "\u2026"; title.textContent = "Confirming Your Payment";
+    line.textContent = "One moment. We are confirming your payment with Square.";
+  }else if(state==="paid"){
+    check.textContent = "\u2713"; title.textContent = "Order Confirmed!";
+    line.replaceChildren(document.createTextNode(`Thanks ${first}, your payment went through and your order is in. `),
+      el('strong', null, 'It ships the same or next day, free shipping.'),
+      document.createTextNode(" Square emails your receipt."));
+    summary();
+  }else if(state==="unsure"){
+    check.textContent = "\u2713"; title.textContent = "Thank You!";
+    line.textContent = `Thanks ${first}. Square is finishing up your payment and emails your receipt as soon as it is done. Your order ships the same or next day.`;
+    summary();
+  }else{
+    check.textContent = "!"; title.textContent = "Your Order Isn't Paid Yet";
+    line.textContent = "Your card has not been charged. Tap the gold button to finish on Square's secure checkout. Your order ships as soon as it is paid.";
+    if(o.url) body.append(el('a', {class:'btn btn-order', href:o.url,
+      style:'display:flex;align-items:center;justify-content:center;text-decoration:none'}, `Finish Checkout \u00b7 $${o.total}`));
+    summary();
+  }
+  form.style.display = 'none';
+  const rb = document.getElementById('resume-banner'); if(rb) rb.remove();
   ok.classList.add('show');
-  ok.scrollIntoView({behavior:'auto',block:'center'});
   document.getElementById('sticky').classList.remove('show');
-  clearStoredCart();
-  renderCart();
 }
-/* back from Square after paying by card */
-(function(){
+/* ask the checkout function whether Square has the money. Emails Justin once when it does. */
+async function confirmOrder(orderId, tries){
+  const pend = loadPending();
+  const mine = (pend && pend.order_id === orderId) ? pend : null;
+  for(let i=0; i<tries; i++){
+    const r = await checkoutCall({action:"confirm", order_id:orderId, notify:!wasNotified(orderId)}, 12000);
+    if(r && r.paid){
+      if(!wasNotified(orderId)){
+        if(!r.emailed){
+          await emailJustin(Object.assign({
+            _subject:`PAID ORDER #${r.ref}: ${mine ? mine.details.customer_name : "website customer"} ($${r.total})`,
+            payment_status:`PAID by card through Square. $${r.total} is in your Square account. SHIP IT.`,
+            order_number:r.ref, square_order_id:orderId
+          }, mine ? mine.details : {shipping_address:"(see the payment note in Square)"}));
+        }
+        markNotified(orderId);
+      }
+      return {state:"paid", r:r, mine:mine};
+    }
+    if(r && r.paid === false){ if(i < tries-1) await new Promise(ok=>setTimeout(ok, 1500)); continue; }
+    return {state:"unsure", mine:mine};   /* could not reach the function */
+  }
+  return {state:"unpaid", mine:mine};
+}
+function finishPaid(res){
+  const m = res.mine || {};
+  showPanel("paid", {first:m.first, items:m.items, ship:m.ship, total:res.r.total, ref:res.r.ref});
+  clearPending(); Object.keys(cart).forEach(k=>delete cart[k]); clearStoredCart(); renderCart();
+  document.getElementById('sticky').classList.remove('show');
+}
+/* back from Square after paying */
+(async function(){
   let q; try{ q = new URLSearchParams(location.search); }catch(e){ return; }
-  if(!q.has('paid')) return;
-  const body = document.querySelector('#order .sec-body');
-  const banner = el('div', {class:'paid-banner', role:'status'},
-    '\u2713 Payment received. Thank you! Your order ships the same or next day. Questions? Call or text Justin at 414-213-0084.');
-  body.prepend(banner);
+  if(!q.has('paid') && !q.has('orderId')){ checkPending(); return; }
+  const pend = loadPending();
+  const orderId = q.get('orderId') || (pend ? pend.order_id : "");
   try{ history.replaceState(null, '', location.pathname); }catch(e){}
-  setTimeout(()=>banner.scrollIntoView({behavior:'auto',block:'center'}), 60);
+  const view = ()=>setTimeout(()=>document.getElementById('success').scrollIntoView({behavior:'auto',block:'center'}), 60);
+  if(!orderId){
+    showPanel("unsure", {}); view(); return;
+  }
+  showPanel("checking"); view();
+  const res = await confirmOrder(orderId, 4);
+  const m = res.mine || {};
+  if(res.state==="paid") finishPaid(res);
+  else if(res.state==="unpaid") showPanel("unpaid", {url:m.url, items:m.items, ship:m.ship, total:m.total, ref:m.ref});
+  else{
+    showPanel("unsure", {first:m.first, items:m.items, ship:m.ship, total:m.total, ref:m.ref});
+    if(!wasNotified(orderId)){
+      markNotified(orderId);
+      emailJustin(Object.assign({
+        _subject:`Back from Square, could not double-check: ${mine_name(m)} ($${m.total || "?"})`,
+        payment_status:"The customer came back from Square's card page, which normally means they PAID, but the site could not confirm it. Check Square before you ship.",
+        square_order_id:orderId
+      }, m.details || {}));
+    }
+  }
+  view();
 })();
+function mine_name(m){ return (m && m.details && m.details.customer_name) || "website customer"; }
+/* an unfinished checkout on this device: see if it got paid, otherwise offer to finish it */
+async function checkPending(){
+  const pend = loadPending();
+  if(!pend || pendingBusy || document.getElementById('success').classList.contains('show')) return;
+  pendingBusy = true;
+  const res = await confirmOrder(pend.order_id, 1);
+  pendingBusy = false;
+  if(res.state==="paid"){ finishPaid(res); return; }
+  if(document.getElementById('resume-banner')) return;
+  const finish = el('a', {class:'btn btn-order', href:pend.url,
+    style:'display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:12px'}, `Finish Checkout \u00b7 $${pend.total}`);
+  const drop = el('button', {type:'button', class:'resume-drop'}, 'No thanks, start over');
+  const banner = el('div', {class:'resume-banner', id:'resume-banner', role:'status'},
+    el('b', null, 'You have an order that is not paid yet.'),
+    el('span', null, `${pend.items}. Your card has not been charged.`),
+    finish, drop);
+  drop.addEventListener('click', ()=>{ clearPending(); banner.remove(); });
+  document.querySelector('#order .sec-body').prepend(banner);
+}
 document.getElementById('new-order-btn').addEventListener('click',()=>{
   Object.keys(cart).forEach(k=>delete cart[k]);
   Object.keys(pickerQty).forEach(k=>delete pickerQty[k]);
   document.querySelectorAll('.val').forEach(v=>v.textContent="1");
-  document.querySelectorAll('.pay-btn').forEach(b=>{ b.classList.remove('active'); b.setAttribute('aria-pressed','false'); });
   document.querySelectorAll('#order-form .field.bad').forEach(f=>f.classList.remove('bad'));
-  document.getElementById('pay-grid').classList.remove('bad');
-  document.getElementById('pay-note').textContent = "Tap one. You pay on the very next screen.";
-  payment=""; form.reset(); clearErr(); resetSalesRep();
+  form.reset(); clearErr(); resetSalesRep();
   const btn = document.getElementById('submit-btn');
-  btn.disabled=false; btn.textContent="Place My Order";
+  btn.disabled=false; btn.textContent="Continue to Secure Checkout";
   document.getElementById('success').classList.remove('show');
   form.style.display='block';
   renderCart();
