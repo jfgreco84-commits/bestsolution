@@ -442,23 +442,26 @@ a{color:var(--royal)}
 .ct-grand{border-top:1.5px solid var(--line);padding-top:11px;margin-top:3px;align-items:baseline}
 .ct-grand .lbl{font-weight:900;text-transform:uppercase;color:var(--royal-deep);font-size:16px;letter-spacing:.5px}
 .ct-grand .amt{font-weight:900;color:var(--royal);font-size:32px;line-height:1}
-/* payment picker */
-.pay-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:6px}
-.pay-btn{
-  font-family:'Montserrat',sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:.5px;
-  background:var(--grad-gold);border:0;color:var(--navy);
-  border-radius:12px;min-height:54px;font-size:14.5px;cursor:pointer;transition:all .12s;
-  padding:8px 6px;box-shadow:var(--gold-glow),inset 0 1px 0 rgba(255,255,255,.55);
+/* secure checkout box */
+.secure-box{
+  background:#F7EFFB;border:1.5px solid #E9DDF1;border-radius:12px;padding:14px 16px;text-align:center;
 }
-.pay-btn small{
-  display:block;font-weight:800;font-size:9.5px;letter-spacing:.6px;color:#6B5200;
-  text-transform:uppercase;margin-top:3px;
+.secure-box b{display:block;font-weight:900;color:var(--royal-deep);font-size:15.5px;letter-spacing:.2px}
+.secure-box span{display:block;color:var(--muted);font-weight:600;font-size:13px;margin-top:4px;line-height:1.5}
+.pay-marks{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.pay-marks li{
+  background:#fff;border:1.5px solid var(--line);border-radius:7px;padding:5px 9px;
+  font-weight:800;font-size:11.5px;color:var(--royal-deep);letter-spacing:.2px;
 }
-.pay-btn.active small{color:#D9D2F8}
-.pay-btn:hover{filter:brightness(1.05);transform:translateY(-1px)}
-.pay-btn.active{
-  background:var(--grad-band);color:#fff;
-  box-shadow:0 3px 12px rgba(107,82,166,.4),inset 0 0 0 2px rgba(255,255,255,.35);
+.resume-banner{
+  background:#FFF8E1;border:2px solid #F2D27A;color:var(--ink);border-radius:14px;
+  padding:18px 20px;text-align:center;margin:0 0 22px;
+}
+.resume-banner b{display:block;font-weight:900;font-size:16.5px;color:var(--royal-deep)}
+.resume-banner span{display:block;font-weight:600;font-size:14px;margin-top:4px}
+.resume-drop{
+  background:none;border:0;color:var(--muted);font-weight:700;font-size:13px;text-decoration:underline;
+  cursor:pointer;margin-top:10px;font-family:inherit;min-height:44px;
 }
 .pay-note{color:var(--muted);font-size:12.5px;margin-top:12px;font-weight:600;text-align:center}
 .pay-note b{color:var(--royal-deep)}
@@ -561,17 +564,12 @@ a{color:var(--royal)}
 .field.bad input,.field.bad select,.field.bad textarea{border-color:#C0392B;background:#FFF6F5}
 .field .bad-msg{display:none;color:#9A2A2A;font-size:12.5px;font-weight:700;margin-top:5px}
 .field.bad .bad-msg{display:block}
-.pay-grid.bad{outline:3px solid #C0392B;outline-offset:5px;border-radius:12px}
 .step-n{
   flex:none;width:28px;height:28px;border-radius:50%;background:var(--grad-gold);color:var(--navy);
   display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;
 }
 .help-line{text-align:center;margin-top:12px;font-size:13px}
 .help-line a{color:var(--royal-deep);font-weight:800}
-.paid-banner{
-  background:#E9F8EF;border:2px solid #BEE7CD;color:#137A39;border-radius:14px;
-  padding:18px 20px;font-weight:700;text-align:center;margin:0 0 22px;font-size:16px;
-}
 .success .ok-summary{
   background:rgba(255,255,255,.12);border-radius:12px;padding:12px 14px;margin:14px 0 0;
   font-size:13.5px;font-weight:600;color:#fff;text-align:left;line-height:1.55;white-space:pre-line;
@@ -623,22 +621,6 @@ a{color:var(--royal)}
 .success .note-line{color:#F8E0A2;font-weight:700;margin-top:10px;font-size:13.5px}
 .success .btn{margin-top:18px;background:#fff;color:var(--royal-deep)}
 .success .btn.btn-order{background:var(--grad-gold);color:var(--navy);margin-top:0}
-/* easy-to-follow payment steps card */
-.pay-steps{
-  background:#fff;border-radius:14px;padding:18px 18px 16px;margin:16px 0 14px;
-  text-align:left;color:var(--ink);box-shadow:0 8px 20px rgba(22,16,42,.25);
-}
-.pay-steps .ps-title{
-  display:block;font-weight:900;text-transform:uppercase;color:var(--royal-deep);
-  font-size:14px;letter-spacing:.8px;margin-bottom:12px;text-align:center;
-}
-.pay-steps ol{margin:0;padding:0;list-style:none;display:grid;gap:10px}
-.pay-steps li{display:flex;gap:11px;align-items:flex-start;font-weight:600;font-size:14.5px;line-height:1.45}
-.pay-steps .n{
-  flex:none;width:24px;height:24px;border-radius:50%;background:var(--grad-gold);
-  color:var(--navy);font-weight:900;font-size:13px;display:flex;align-items:center;
-  justify-content:center;margin-top:1px;
-}
 
 /* ====================== HOW IT WORKS (2 STEPS) ====================== */
 .steps{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -955,7 +937,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .panel,.step,.review,.listcard,.contact-card{border-radius:20px;box-shadow:0 4px 20px rgba(49,8,75,.05)}
 .panel-head{padding:18px 24px;text-transform:none;letter-spacing:.2px}
 .panel-body{padding:24px}
-.pay-btn{min-height:60px;border-radius:12px}
 .field label{font-size:14px;letter-spacing:0;text-transform:none}
 .field input,.field select,.field textarea{border-radius:10px;min-height:48px}
 .hint{line-height:1.65}
