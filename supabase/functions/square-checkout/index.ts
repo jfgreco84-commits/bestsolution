@@ -1,6 +1,6 @@
 // Best Solution: Square checkout for bestsolutionpolish.com.
 //
-// Two jobs, one function:
+// Three jobs, one function:
 //
 //   1. START (default). The website sends the cart and the ship-to. This builds a Square
 //      payment link for the exact order (items, WI sales tax when it applies), emails
@@ -12,6 +12,12 @@
 //      site after paying. The site asks here whether Square really has the money. If it
 //      does, Justin gets the "PAID ORDER, SHIP IT" email. Nothing is called an order
 //      until this says paid.
+//
+//   3. SWEEP ({ action: "sweep" }). The backup. A buyer can pay and close the page before
+//      it gets back to the site, so CONFIRM never runs. The database calls this every 10
+//      minutes. It asks Square about each checkout that has no PAID email yet and sends the
+//      email if the money landed. It only reads from Square: no charge, no refund, and no
+//      email to a customer. Table and schedule: supabase/paid-order-backup.sql.
 //
 // Secrets (set in Supabase, never in this file):
 //   SQUARE_ACCESS_TOKEN   required. Square production access token.
@@ -107,6 +113,107 @@ async function emailJustin(fields: Record<string, string>): Promise<boolean> {
   }
 }
 
+// ---------- which checkouts still need a PAID email ----------
+// Table web_checkouts holds order ids and times only, never who bought or what.
+// Every call here is best effort: if the database is down, checkout works as it did before.
+async function db(path: string, method: string, body?: unknown, prefer = ""): Promise<any[] | null> {
+  const url = Deno.env.get("SUPABASE_URL"), key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (!url || !key) return null;
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 4000);
+  try {
+    const res = await fetch(url + "/rest/v1/web_checkouts" + path, {
+      method,
+      signal: ctl.signal,
+      headers: {
+        "apikey": key,
+        "Authorization": "Bearer " + key,
+        "Content-Type": "application/json",
+        "Prefer": ["return=representation", prefer].filter(Boolean).join(","),
+      },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    if (!res.ok) { console.error("web_checkouts said", res.status); return null; }
+    return await res.json();
+  } catch (e) {
+    console.error("web_checkouts failed", String(e));
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+const track = (id: string) =>
+  db("?on_conflict=order_id", "POST", { order_id: id }, "resolution=ignore-duplicates");
+
+// One sender at a time, so CONFIRM and SWEEP never both email the same order. A claim runs
+// out after 5 minutes: if a sender dies halfway, the next sweep picks the order up again.
+async function claim(id: string): Promise<"mine" | "taken" | "unknown"> {
+  if (!(await track(id))) return "unknown";
+  const stale = new Date(Date.now() - 5 * 60_000).toISOString();
+  const rows = await db(
+    `?order_id=eq.${encodeURIComponent(id)}&emailed_at=is.null&or=(claimed_at.is.null,claimed_at.lt.${stale})`,
+    "PATCH", { claimed_at: new Date().toISOString() });
+  return rows === null ? "unknown" : rows.length ? "mine" : "taken";
+}
+
+function isPaid(order: any): boolean {
+  const total = Number(order.total_money?.amount || 0);
+  const due = order.net_amount_due_money?.amount;
+  return total > 0 && (
+    (Array.isArray(order.tenders) && order.tenders.length > 0) ||
+    (typeof due === "number" && due === 0)
+  );
+}
+
+// The PAID email, built from Square's own record. True means it went out now or earlier.
+async function emailPaid(order_id: string, order: any): Promise<boolean> {
+  const got = await claim(order_id);
+  if (got === "taken") return true;
+  const m = order.metadata ?? {};
+  const ref = orderRef(order_id), total = dollars(order.total_money?.amount);
+  const items = (order.line_items ?? []).map((l: any) => `${l.name} x${l.quantity}`).join(", ");
+  const tax = Number(order.total_tax_money?.amount || 0);
+  const sent = await emailJustin({
+    _subject: `PAID ORDER #${ref}: ${m.name || "website customer"}, ${m.city_state || ""} ($${total})`,
+    payment_status: `PAID by card through Square. $${total} is in your Square account. SHIP IT.`,
+    order_number: ref,
+    customer_name: m.name || "(see Square)",
+    customer_contact: m.contact || "(see Square)",
+    shipping_address: m.ship_to || "(see the payment note in Square)",
+    order_items: items,
+    order_total: `$${total} total` + (tax ? ` (includes $${dollars(tax)} WI sales tax)` : " (no sales tax)") + ", free shipping",
+    salesman: m.salesman || "(none)",
+    salesman_note: m.salesman_note || "(none)",
+    notes: m.notes || "(none)",
+    square_order_id: order_id,
+    ...(m.email ? { _replyto: m.email } : {}),
+  });
+  if (sent) await db(`?order_id=eq.${encodeURIComponent(order_id)}`, "PATCH", { emailed_at: new Date().toISOString() });
+  return sent;
+}
+
+// ---------- SWEEP: paid, but the buyer never came back to the site ----------
+async function sweep(token: string, origin: string | null) {
+  // 10 minutes gives the normal path first go. 30 days covers a pay link he texts later.
+  const from = new Date(Date.now() - 30 * 24 * 3600_000).toISOString();
+  const to = new Date(Date.now() - 10 * 60_000).toISOString();
+  // Least recently checked first, so a pile of unpaid carts cannot hide a paid one.
+  const rows = await db(
+    `?select=order_id&emailed_at=is.null&created_at=gte.${from}&created_at=lte.${to}&order=checked_at.asc.nullsfirst,created_at.desc&limit=20`, "GET");
+  if (rows === null) return reply({ error: "Backup check could not read the list" }, 502, origin);
+  await Promise.all(rows.map(async ({ order_id }: any) => {
+    try {
+      const res = await square("/v2/orders/" + encodeURIComponent(order_id), token);
+      if (!res.ok) console.error("Sweep: Square order lookup", res.status);
+      else if (res.data?.order && isPaid(res.data.order)) await emailPaid(order_id, res.data.order);
+      await db(`?order_id=eq.${encodeURIComponent(order_id)}`, "PATCH", { checked_at: new Date().toISOString() });
+    } catch (e) {
+      console.error("Sweep failed on one order", String(e));
+    }
+  }));
+  return reply({ ok: true }, 200, origin);
+}
+
 // ---------- CONFIRM: did Square get the money for this order? ----------
 async function confirm(input: any, token: string, origin: string | null) {
   const order_id = clean(input?.order_id, 80);
@@ -119,37 +226,11 @@ async function confirm(input: any, token: string, origin: string | null) {
     return reply({ error: "Order not found" }, res.status === 404 ? 404 : 502, origin);
   }
 
-  const total = Number(order.total_money?.amount || 0);
-  const due = order.net_amount_due_money?.amount;
-  const paid = total > 0 && (
-    (Array.isArray(order.tenders) && order.tenders.length > 0) ||
-    (typeof due === "number" && due === 0)
-  );
-  const out = { paid, total: dollars(total), ref: orderRef(order_id), emailed: false };
-  if (!paid) return reply(out, 200, origin);
-
-  // The site sets notify only the first time it sees this order paid, so a page reload
-  // does not send Justin the same email twice.
-  if (input?.notify === true) {
-    const m = order.metadata ?? {};
-    const items = (order.line_items ?? []).map((l: any) => `${l.name} x${l.quantity}`).join(", ");
-    const tax = Number(order.total_tax_money?.amount || 0);
-    out.emailed = await emailJustin({
-      _subject: `PAID ORDER #${out.ref}: ${m.name || "website customer"}, ${m.city_state || ""} ($${out.total})`,
-      payment_status: `PAID by card through Square. $${out.total} is in your Square account. SHIP IT.`,
-      order_number: out.ref,
-      customer_name: m.name || "(see Square)",
-      customer_contact: m.contact || "(see Square)",
-      shipping_address: m.ship_to || "(see the payment note in Square)",
-      order_items: items,
-      order_total: `$${out.total} total` + (tax ? ` (includes $${dollars(tax)} WI sales tax)` : " (no sales tax)") + ", free shipping",
-      salesman: m.salesman || "(none)",
-      salesman_note: m.salesman_note || "(none)",
-      notes: m.notes || "(none)",
-      square_order_id: order_id,
-      ...(m.email ? { _replyto: m.email } : {}),
-    });
-  }
+  const paid = isPaid(order);
+  const out = { paid, total: dollars(order.total_money?.amount), ref: orderRef(order_id), emailed: false };
+  // The site sets notify only the first time it sees this order paid. emailPaid also checks
+  // the list, so a reload or the backup check cannot send Justin the same email twice.
+  if (paid && input?.notify === true) out.emailed = await emailPaid(order_id, order);
   return reply(out, 200, origin);
 }
 
@@ -253,6 +334,9 @@ async function start(input: any, token: string, origin: string | null) {
     return reply({ error: "Could not start card checkout" }, 502, origin);
   }
 
+  // Put it on the list the backup check works from.
+  if (order_id) await track(order_id);
+
   // Heads-up to Justin. Skipped for callers that send their own (the older site did).
   let emailed = false;
   if (input?.notify === true) {
@@ -292,6 +376,7 @@ Deno.serve(async (req) => {
   try { input = await req.json(); } catch { return reply({ error: "Bad request" }, 400, origin); }
 
   try {
+    if (input?.action === "sweep") return await sweep(token, origin);
     return input?.action === "confirm" ? await confirm(input, token, origin) : await start(input, token, origin);
   } catch (e) {
     console.error("Unhandled", String(e));
