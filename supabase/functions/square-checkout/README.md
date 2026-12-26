@@ -11,6 +11,11 @@ returns `{ url, order_id, ref, emailed }`.
 paid. When it is and `notify` is true, emails Justin `PAID ORDER #ref` built from Square's
 own record. Returns `{ paid, total, ref, emailed }`.
 
+**SWEEP** (`{ action: "sweep" }`): the backup for a buyer who pays and closes the page. The
+database calls it every 10 minutes (`supabase/paid-order-backup.sql`). It looks up each
+checkout from the last 30 days that has no PAID email yet and sends the email if Square has
+the money. It only reads from Square and only emails Justin.
+
 When `emailed` comes back false the site sends that email from the browser instead.
 
 ## Secrets (Supabase > Edge Functions > Secrets)
@@ -23,3 +28,8 @@ When `emailed` comes back false the site sends that email from the browser inste
 Prices are repeated in `index.ts` (the `PRICES` table) so a customer cannot change a price
 from their browser. **Change a price in `index.html`, change it here too**, then redeploy
 under the same name.
+
+## Test
+
+`node --experimental-strip-types supabase/functions/square-checkout/test.mjs`
+(Square, the email service and the database are faked, nothing real is called.)
